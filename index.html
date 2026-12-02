@@ -1225,48 +1225,30 @@
 
     document.getElementById('popupBannerInstallBtn').addEventListener('click', handleInstallClick);
 
-    function parseDateSafe(dateVal) {
-      if (!dateVal) return null;
-      if (dateVal instanceof Date) return isNaN(dateVal.getTime()) ? null : dateVal;
-
-      const str = String(dateVal).trim();
-      if (!str) return null;
-
-      // Match DD/MM/YYYY or DD-MM-YYYY with optional HH:mm[:ss] and optional AM/PM
-      const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*(AM|PM))?)?$/i);
-      if (dmyMatch) {
-        const day = Number(dmyMatch[1]);
-        const month = Number(dmyMatch[2]) - 1;
-        const year = Number(dmyMatch[3]);
-        let hours = dmyMatch[4] !== undefined ? Number(dmyMatch[4]) : 0;
-        const minutes = dmyMatch[5] !== undefined ? Number(dmyMatch[5]) : 0;
-        const seconds = dmyMatch[6] !== undefined ? Number(dmyMatch[6]) : 0;
-        const period = dmyMatch[7] ? dmyMatch[7].toUpperCase() : '';
-
-        if (period === 'PM' && hours < 12) hours += 12;
-        if (period === 'AM' && hours === 12) hours = 0;
-
-        const istIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}+05:30`;
-        const d = new Date(istIso);
-        if (!isNaN(d.getTime())) return d;
-      }
-
-      if (/^\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(str)) {
-        const normalized = str.replace(' ', 'T') + '+05:30';
-        const d = new Date(normalized);
-        if (!isNaN(d.getTime())) return d;
-      }
-
-      const parsed = new Date(str);
-      if (!isNaN(parsed.getTime())) return parsed;
-
-      return null;
-    }
-
-    // Sheet me jaisa date aur time hai bilkul waisa hi show karein
+    // Google Sheet me jaisa date-time likha hai bilkul wahi exact value dikhane ke liye
     function formatSheetDate(dateVal) {
       if (dateVal === null || dateVal === undefined) return '';
-      return String(dateVal).trim();
+      const str = String(dateVal).trim();
+      if (!str) return '';
+
+      // Agar Apps Script ne Sheet ke cell ko ISO UTC string (jaise "2026-12-02T13:07:00.000Z") bhej diya hai,
+      // to uske exact date/time components (bina +5:30 timezone shift kiye) Sheet format me dikhayein:
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      if (isoMatch) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const year = isoMatch[1];
+        const monthIdx = parseInt(isoMatch[2], 10) - 1;
+        const day = isoMatch[3];
+        let hour24 = parseInt(isoMatch[4], 10);
+        const minute = isoMatch[5];
+        const ampm = hour24 >= 12 ? 'PM' : 'AM';
+        let hour12 = hour24 % 12;
+        if (hour12 === 0) hour12 = 12;
+        return `${day} ${months[monthIdx] || isoMatch[2]} ${year}, ${String(hour12).padStart(2, '0')}:${minute} ${ampm}`;
+      }
+
+      // Agar pehle se plain text string hai (jaise "02 Dec 2026, 1:07 PM"), to waisa hi dikhayein
+      return str;
     }
 
     function formatINR(num) {
@@ -1282,26 +1264,19 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Ensure ANY entry (UDHAR or PAID) always appears at the very top
+    // Ensure ANY entry (UDHAR or PAID) always appears at the very top (latest entry first)
     function sortEntriesLatestFirst(list) {
       const arr = Array.isArray(list) ? [...list] : [];
       return arr
         .map((item, idx) => ({ item, idx }))
         .sort((a, b) => {
-          const idA = Number(a.item && a.item.id);
-          const idB = Number(b.item && b.item.id);
-          if (!isNaN(idA) && !isNaN(idB) && idA !== idB) {
-            return idB - idA;
+          const rawIdA = String((a.item && (a.item.txId || a.item.id)) || '');
+          const rawIdB = String((b.item && (b.item.txId || b.item.id)) || '');
+          const numA = Number(rawIdA.replace(/\D/g, ''));
+          const numB = Number(rawIdB.replace(/\D/g, ''));
+          if (numA && numB && numA !== numB) {
+            return numB - numA;
           }
-
-          const dA = a.item && a.item.date ? parseDateSafe(a.item.date) : null;
-          const dB = b.item && b.item.date ? parseDateSafe(b.item.date) : null;
-          const tA = dA instanceof Date ? dA.getTime() : NaN;
-          const tB = dB instanceof Date ? dB.getTime() : NaN;
-          if (!isNaN(tA) && !isNaN(tB) && tA !== tB) {
-            return tB - tA;
-          }
-
           return b.idx - a.idx;
         })
         .map(entry => entry.item);
