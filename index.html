@@ -1225,24 +1225,12 @@
 
     document.getElementById('popupBannerInstallBtn').addEventListener('click', handleInstallClick);
 
-    function formatISTDateObj(dateObj) {
-      return new Intl.DateTimeFormat('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      }).format(dateObj);
-    }
-
     function parseDateSafe(dateVal) {
-      if (!dateVal) return new Date();
-      if (dateVal instanceof Date) return isNaN(dateVal.getTime()) ? new Date() : dateVal;
+      if (!dateVal) return null;
+      if (dateVal instanceof Date) return isNaN(dateVal.getTime()) ? null : dateVal;
 
       const str = String(dateVal).trim();
-      if (!str) return new Date();
+      if (!str) return null;
 
       // Match DD/MM/YYYY or DD-MM-YYYY with optional HH:mm[:ss] and optional AM/PM
       const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*(AM|PM))?)?$/i);
@@ -1263,7 +1251,6 @@
         if (!isNaN(d.getTime())) return d;
       }
 
-      // If ISO-like string without timezone offset (e.g. 2026-12-02T12:23:00), treat as IST (+05:30)
       if (/^\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(str)) {
         const normalized = str.replace(' ', 'T') + '+05:30';
         const d = new Date(normalized);
@@ -1273,15 +1260,13 @@
       const parsed = new Date(str);
       if (!isNaN(parsed.getTime())) return parsed;
 
-      return str;
+      return null;
     }
 
-    function formatIST(dateVal) {
-      const parsed = parseDateSafe(dateVal);
-      if (parsed instanceof Date) {
-        return formatISTDateObj(parsed);
-      }
-      return String(parsed);
+    // Sheet me jaisa date aur time hai bilkul waisa hi show karein
+    function formatSheetDate(dateVal) {
+      if (dateVal === null || dateVal === undefined) return '';
+      return String(dateVal).trim();
     }
 
     function formatINR(num) {
@@ -1473,7 +1458,7 @@
                 <span class="badge ${isUdhar ? 'badge-udhar' : 'badge-paid'}">${escapeHtml(item.type)}</span>
               </div>
               <p class="entry-desc">${escapeHtml(item.description || (isUdhar ? 'Udhar Entry' : 'Payment Received'))}</p>
-              <p class="entry-date">${escapeHtml(formatIST(item.date))}</p>
+              <p class="entry-date">${escapeHtml(formatSheetDate(item.date))}</p>
             </div>
             <div class="entry-right">
               <p class="entry-amt ${isUdhar ? 'amt-udhar' : 'amt-paid'}">
