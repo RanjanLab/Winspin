@@ -822,10 +822,55 @@
       }
 
       const str = String(dateVal).trim();
-      if (/^\d{2}\s[A-Za-z]{3}\s\d{4}/.test(str)) {
+
+      // Agar Sheet se pehle se formatted date-time string aa rahi hai (jaise "02 Dec 2026, 01:05 pm" ya "02/12/2026 13:05:00" ya "2026-12-02 13:05:00")
+      // toh use new Date() me pass karke timezone shift nahi karenge, seedha display format me dikhayenge
+      if (!str.includes('T') && !str.endsWith('Z') && !str.includes('GMT')) {
+        // Check DD/MM/YYYY or DD-MM-YYYY with time
+        const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM|am|pm)?)?$/);
+        if (dmyMatch) {
+          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const day = dmyMatch[1].padStart(2, '0');
+          const mon = months[parseInt(dmyMatch[2], 10) - 1] || dmyMatch[2];
+          const year = dmyMatch[3];
+          if (dmyMatch[4] && dmyMatch[5]) {
+            let hr = parseInt(dmyMatch[4], 10);
+            const min = dmyMatch[5];
+            let ampm = dmyMatch[6] ? dmyMatch[6].toLowerCase() : '';
+            if (!ampm) {
+              ampm = hr >= 12 ? 'pm' : 'am';
+              hr = hr % 12 || 12;
+            }
+            return `${day} ${mon} ${year}, ${String(hr).padStart(2, '0')}:${min} ${ampm}`;
+          }
+          return `${day} ${mon} ${year}`;
+        }
+
+        // Check YYYY-MM-DD with time
+        const ymdMatch = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:[,\s]+(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM|am|pm)?)?$/);
+        if (ymdMatch) {
+          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const year = ymdMatch[1];
+          const mon = months[parseInt(ymdMatch[2], 10) - 1] || ymdMatch[2];
+          const day = ymdMatch[3].padStart(2, '0');
+          if (ymdMatch[4] && ymdMatch[5]) {
+            let hr = parseInt(ymdMatch[4], 10);
+            const min = ymdMatch[5];
+            let ampm = ymdMatch[6] ? ymdMatch[6].toLowerCase() : '';
+            if (!ampm) {
+              ampm = hr >= 12 ? 'pm' : 'am';
+              hr = hr % 12 || 12;
+            }
+            return `${day} ${mon} ${year}, ${String(hr).padStart(2, '0')}:${min} ${ampm}`;
+          }
+          return `${day} ${mon} ${year}`;
+        }
+
+        // Baaki non-ISO strings (e.g. "02 Dec 2026, 12:57 PM") ko as-is return karein
         return str;
       }
 
+      // ISO UTC string (e.g. "2026-12-02T07:27:00.000Z") ko IST me convert karein
       const parsed = new Date(str);
       if (isNaN(parsed.getTime())) return str;
 
