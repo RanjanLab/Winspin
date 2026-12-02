@@ -1,419 +1,1311 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Wincash</title>
-    <style>
-        :root { --primary: #4A90E2; --bg-light: #F4F7F6; --text-dark: #333; --white: #FFF; --green: #2ecc71; --orange: #e67e22; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-dark); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-        
-        .header { background: var(--white); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: fixed; top: 0; width: 100%; z-index: 10; height: 60px; }
-        .content { margin-top: 60px; margin-bottom: 70px; overflow-y: auto; flex-grow: 1; padding: 20px; }
-        .bottom-nav { background: var(--white); position: fixed; bottom: 0; width: 100%; height: 70px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 10; }
-        
-        .view { display: none; } .view.active { display: block; }
-        .auth-container { max-width: 400px; margin: 40px auto; background: var(--white); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        
-        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; margin-bottom: 10px; font-size: 16px; }
-        .input-group { position: relative; width: 100%; }
-        .input-group input { padding-right: 40px; margin-bottom: 10px; }
-        .eye-btn { position: absolute; right: 10px; top: 22px; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none; }
-        
-        button { width: 100%; padding: 12px; background: var(--primary); color: var(--white); border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 5px; transition: transform 0.2s; }
-        button:active { transform: scale(0.98); } button:disabled { background: #999; cursor: not-allowed; }
-        .link { color: var(--primary); text-align: center; display: block; margin-top: 15px; cursor: pointer; text-decoration: underline; font-size: 14px; }
-        
-        .nav-btn { background: none; color: #888; flex-direction: column; display: flex; align-items: center; justify-content: center; width: auto; padding: 5px; margin:0; font-size: 14px; font-weight: bold; }
-        .nav-btn.active { color: var(--primary); }
-        
-        /* Stats Cards */
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
-        .stat-card { background: var(--white); padding: 20px 10px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .stat-val { font-size: 24px; font-weight: bold; color: var(--primary); margin-top: 5px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Udhar Khata - Digital Ledger</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
 
-        /* Loader & Modals */
-        .loader-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
-        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 10px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
-        .modal-content { background: var(--white); padding: 25px; border-radius: 12px; text-align: center; max-width: 350px; width: 100%; max-height: 80vh; overflow-y: auto; }
-        .close-modal { color: #888; float: right; font-size: 24px; cursor: pointer; line-height: 1; margin-top: -10px; margin-right: -10px; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Spin Wheel */
-        .wheel-container { position: relative; width: 250px; height: 250px; margin: 40px auto; }
-        .wheel { width: 100%; height: 100%; border-radius: 50%; border: 8px solid var(--white); box-shadow: 0 0 15px rgba(0,0,0,0.2); transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1); background: conic-gradient(#f1c40f 0 60deg, #e67e22 60deg 120deg, #e74c3c 120deg 180deg, #9b59b6 180deg 240deg, #3498db 240deg 300deg, #2ecc71 300deg 360deg); }
-        .wheel-pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 30px solid #333; z-index: 10; }
-        .wheel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: var(--white); border-radius: 50%; z-index: 5; box-shadow: inset 0 0 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary); }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
 
-        /* Manage Menu */
-        .menu-item { background: var(--white); padding: 16px; margin-bottom: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.03); font-weight: 500; cursor: pointer; transition: background 0.2s; }
-        .menu-item:active { background: #f9f9f9; }
-        
-        /* Lists */
-        .txn-list { text-align: left; margin-top: 15px; }
-        .txn-item { border-bottom: 1px solid #eee; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; }
-        .txn-item:last-child { border-bottom: none; }
-        .txn-amt { font-weight: bold; }
-        .text-green { color: var(--green); } .text-orange { color: var(--orange); } .text-red { color: red; }
-    </style>
+    .hide {
+      display: none !important;
+    }
+
+    /* Full-Screen Mobile App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Install Banner */
+    .install-banner {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    .install-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Open-Time Install Pop-up Banner */
+    .popup-banner-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 75;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 14px;
+      animation: bannerFadeIn 0.22s ease;
+    }
+
+    .popup-banner-card {
+      width: 100%;
+      max-width: 492px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: bannerSlideDown 0.25s ease;
+    }
+
+    .popup-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .popup-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .popup-banner-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .popup-banner-sub {
+      margin: 2px 0 0 0;
+      font-size: 12px;
+      color: #dbeafe;
+      line-height: 1.3;
+    }
+
+    .popup-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .popup-install-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .popup-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes bannerFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bannerSlideDown {
+      from { transform: translateY(-18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Full-Screen Auth Screens */
+    .auth-screen {
+      flex: 1;
+      min-height: 100dvh;
+      background: var(--card);
+      padding: 28px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .auth-top-group {
+      width: 100%;
+    }
+
+    .auth-bottom-group {
+      width: 100%;
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-box {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .brand-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      margin: 5px 0 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .status-toast {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .mobile-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      text-decoration: underline;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 13px;
+      font-size: 16px;
+      color: var(--text);
+      background: #fff;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-control:focus {
+      border-color: var(--primary);
+    }
+
+    .otp-box {
+      background: #f8fafc !important;
+      text-align: center;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 8px;
+      color: var(--success) !important;
+    }
+
+    .reg-box {
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .reg-hint {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 10px 12px;
+      border-radius: 11px;
+      margin: 0 0 14px 0;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-success {
+      background: var(--success);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
+    }
+
+    /* Dashboard Page - Fixed Header/Wallet/Bottom Bar & Scrollable Entries Only */
+    #dashboardPage {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .dashboard-fixed-top {
+      flex-shrink: 0;
+      background: var(--bg);
+      z-index: 20;
+    }
+
+    .top-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 20px 64px 20px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .greet-small {
+      font-size: 12px;
+      color: #bfdbfe;
+      margin: 0;
+    }
+
+    .user-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 2px 0 0 0;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .due-card-wrap {
+      padding: 0 16px;
+      margin-top: -42px;
+    }
+
+    .due-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .due-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .due-amount {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--danger);
+      margin: 4px 0 0 0;
+    }
+
+    .due-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Section Header */
+    .section-bar {
+      padding: 18px 18px 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .show-all-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Scrollable Entries Area */
+    .entries-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 16px;
+    }
+
+    /* Entry Cards */
+    .entries-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .entry-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .entry-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-udhar {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-paid {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .entry-desc {
+      margin: 6px 0 4px 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .entry-date {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .entry-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .entry-amt {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .amt-udhar {
+      color: var(--danger);
+    }
+
+    .amt-paid {
+      color: var(--success);
+    }
+
+    .entry-bal {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--card);
+      border-radius: 15px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* Bottom Action Bar (Stable inside Flex Shell) */
+    .bottom-bar {
+      flex-shrink: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      z-index: 30;
+    }
+
+    .bottom-bar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Fresh New Page: All Entries (Udhar + Paid) */
+    #allUdharPage {
+      flex: 1;
+      min-height: 100dvh;
+      padding-bottom: 24px;
+    }
+
+    .subpage-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .subpage-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .subpage-sub {
+      margin: 1px 0 0 0;
+      font-size: 11.5px;
+      color: #bfdbfe;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .close-x {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    /* Loader */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.88);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3.5px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin-bottom: 8px;
+    }
+
+    .loader-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
 
-    <div id="loader" class="loader-overlay">
-        <div class="spinner"></div>
-        <p style="font-weight: bold; color: var(--primary);">Please Wait...</p>
+  <div class="app-shell">
+    <!-- Top Install Banner -->
+    <div id="installBanner" class="install-banner hide">
+      <span>App ko phone ki home screen par install karein</span>
+      <button id="installBtn" class="install-btn">Install</button>
     </div>
 
-    <div class="header" id="appHeader" style="display:none;">
+    <!-- PAGE 1: LOGIN PAGE -->
+    <div id="loginPage" class="auth-screen">
+      <div class="auth-top-group">
+        <div class="brand-box">
+          <div class="brand-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h1 class="brand-title">Udhar Khata</h1>
+          <p class="brand-sub">Apna mobile number dalkar aage badhein</p>
+        </div>
+
+        <div id="authToast" class="status-toast hide"></div>
+
+        <label class="field-label">Mobile Number</label>
+        <input type="tel" id="authMobile" maxlength="10" placeholder="10-digit mobile number" class="input-control">
+      </div>
+
+      <div class="auth-bottom-group">
+        <button onclick="generateAutoOtp()" id="getOtpBtn" class="btn btn-primary">Get OTP</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: OTP & CONDITIONAL REGISTRATION PAGE -->
+    <div id="otpPage" class="auth-screen hide">
+      <div class="auth-top-group">
+        <div class="brand-box" style="margin-bottom: 18px;">
+          <h1 class="brand-title" style="font-size: 22px;">OTP Verification</h1>
+          <p class="brand-sub">OTP automatic fill ho gaya hai</p>
+        </div>
+
+        <div class="mobile-pill">
+          <span id="otpMobileDisplay">+91 XXXXXXXXXX</span>
+          <button type="button" onclick="backToLoginPage()" class="link-btn">Badlein</button>
+        </div>
+
+        <label class="field-label">OTP Code</label>
+        <input type="text" id="authOtp" readonly placeholder="----" class="input-control otp-box">
+
+        <div id="registerSection" class="reg-box hide">
+          <p class="reg-hint">Yeh number registered nahi hai. Apna naam dalkar register karein:</p>
+          <label class="field-label">Poora Naam (Full Name)</label>
+          <input type="text" id="regName" placeholder="Apna naam likhein" class="input-control" style="margin-bottom: 6px;">
+        </div>
+      </div>
+
+      <div class="auth-bottom-group">
+        <button onclick="verifyOtpAndProceed()" id="loginBtn" class="btn btn-primary">Login</button>
+        <button onclick="handleRegister()" id="registerBtn" class="btn btn-success hide">Register</button>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD PAGE (Stable Header + Wallet + Bottom Bar, Only Entries Scroll) -->
+    <div id="dashboardPage" class="hide">
+      <div class="dashboard-fixed-top">
+        <header class="top-header">
+          <div>
+            <p class="greet-small">Namaste,</p>
+            <h2 id="userNameDisplay" class="user-name">User</h2>
+          </div>
+          <button onclick="logout()" class="logout-btn" title="Logout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </header>
+
+        <!-- Stable Total Due Card -->
+        <div class="due-card-wrap">
+          <div class="due-card">
+            <div>
+              <p class="due-label">Total Due (Kul Baki)</p>
+              <h1 id="totalDueAmount" class="due-amount">₹ 0</h1>
+            </div>
+            <div class="due-icon-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stable Section Header -->
+        <div class="section-bar">
+          <h3 class="section-title">All Entries</h3>
+          <button onclick="openAllUdharPage()" class="show-all-btn">
+            <span>Show All</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Only Scrollable Section: All Entries -->
+      <div class="entries-scroll-area">
+        <div id="entriesContainer" class="entries-list"></div>
+      </div>
+
+      <!-- Stable Bottom Action Bar: Add Udhar (Left) & Paid (Right) -->
+      <div class="bottom-bar">
+        <div class="bottom-bar-inner">
+          <button onclick="openModal('UDHAR')" class="btn btn-danger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            <span>Add Udhar</span>
+          </button>
+
+          <button onclick="openModal('PAID')" class="btn btn-success">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Paid</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRESH NEW PAGE: ALL ENTRIES (UDHAR + PAID) -->
+    <div id="allUdharPage" class="hide">
+      <div class="subpage-header">
+        <button onclick="closeAllUdharPage()" class="back-btn" title="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
         <div>
-            <p style="font-size:12px; color:#888;">Welcome back,</p>
-            <h3 id="topUserName">User</h3>
+          <h2 class="subpage-title">All Entries</h2>
+          <p class="subpage-sub">Udhar aur Paid sabhi entries (India Time)</p>
         </div>
-        <div style="text-align:right;">
-            <p style="font-size:12px; color:#888;">Wallet Balance</p>
-            <h3 style="color:var(--primary)">₹<span id="topWallet">0</span></h3>
-        </div>
+      </div>
+
+      <div id="allUdharContainer" class="entries-list" style="padding-top: 14px;"></div>
     </div>
+  </div>
 
-    <div id="loginView" class="view active content">
-        <div class="auth-container">
-            <h2 style="text-align:center; color:var(--primary); margin-bottom:20px;">WINCASH LOGIN</h2>
-            <input type="text" id="loginId" placeholder="User ID or Mobile Number">
-            <div class="input-group">
-                <input type="password" id="loginPass" placeholder="Password">
-                <span class="eye-btn" onclick="togglePassword('loginPass', this)">👁️</span>
-            </div>
-            <button onclick="login()">Login</button>
-            <span class="link" onclick="switchView('registerView')">New user? Register here</span>
-            <span class="link" onclick="switchView('forgotView')">Forgot Password?</span>
+  <!-- OPEN-TIME INSTALL POP-UP BANNER -->
+  <div id="installPopupBanner" class="popup-banner-overlay hide">
+    <div class="popup-banner-card">
+      <div class="popup-banner-left">
+        <div class="popup-banner-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
         </div>
+        <div>
+          <p class="popup-banner-title">Udhar Khata App</p>
+          <p id="popupBannerSub" class="popup-banner-sub">Phone me app install karein</p>
+        </div>
+      </div>
+      <div class="popup-banner-actions">
+        <button type="button" id="popupBannerInstallBtn" class="popup-install-btn">Install</button>
+        <button type="button" onclick="closeInstallPopupBanner()" class="popup-close-btn" title="Close">&times;</button>
+      </div>
     </div>
+  </div>
 
-    <div id="registerView" class="view content">
-        <div class="auth-container">
-            <h2 style="text-align:center; color:var(--primary); margin-bottom:20px;">REGISTER</h2>
-            <input type="text" id="regName" placeholder="Full Name">
-            <input type="email" id="regEmail" placeholder="Email Address">
-            <input type="tel" id="regMobile" placeholder="Mobile Number">
-            <div class="input-group">
-                <input type="password" id="regPass" placeholder="Password">
-                <span class="eye-btn" onclick="togglePassword('regPass', this)">👁️</span>
-            </div>
-            <input type="text" id="regRefer" placeholder="Referral Code (Optional)">
-            <button onclick="register()">Submit</button>
-            <span class="link" onclick="switchView('loginView')">Back to Login</span>
-        </div>
+  <!-- TRANSACTION MODAL (Customer/Party field removed) -->
+  <div id="txModal" class="modal-backdrop hide">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle" class="modal-title">Add Udhar</h3>
+        <button onclick="closeModal()" class="close-x">&times;</button>
+      </div>
+
+      <input type="hidden" id="txType">
+
+      <label class="field-label">Amount (₹)</label>
+      <input type="number" id="txAmount" placeholder="0" class="input-control">
+
+      <label class="field-label">Note / Details</label>
+      <input type="text" id="txDesc" placeholder="Kya saman diya ya payment details" class="input-control">
+
+      <button onclick="submitTransaction()" id="saveTxBtn" class="btn btn-danger">Save Entry</button>
     </div>
+  </div>
 
-    <div id="forgotView" class="view content">
-        <div class="auth-container">
-            <h2 style="text-align:center; color:var(--primary); margin-bottom:20px;">RECOVER PASSWORD</h2>
-            <input type="tel" id="fgtMobile" placeholder="Registered Mobile Number">
-            <input type="email" id="fgtEmail" placeholder="Registered Email">
-            <button onclick="recoverPassword()">Recover</button>
-            <span class="link" onclick="switchView('loginView')">Back to Login</span>
-        </div>
-    </div>
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="loader-overlay hide">
+    <div class="spinner"></div>
+    <div class="loader-text">Syncing...</div>
+  </div>
 
-    <div id="dashboardView" class="view content" style="display:none;">
-        
-        <div id="homeSubView" class="sub-view">
-            <h2 style="text-align:center; margin-bottom:10px;">Lucky Spin</h2>
-            <p style="text-align:center; color:#666;">Spin the wheel to win exciting cash rewards!</p>
-            
-            <div class="wheel-container">
-                <div class="wheel-pointer"></div>
-                <div class="wheel" id="wheel"></div>
-                <div class="wheel-center">WIN</div>
+  <script>
+    // APNA DEPLOYED GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN
+    const API_URL = "https://script.google.com/macros/s/AKfycbwIywhZMaLFIzeyWNFFy6t_i-9LnX5qP2jHoMDeMyUZpx8Kz8j34dQaFferbXMyls0Ttg/exec";
+
+    let currentUser = JSON.parse(localStorage.getItem('udhar_user')) || null;
+    let allTransactions = [];
+
+    // Single-file PWA Manifest & Service Worker (Offline/Zero-CDN Icon)
+    (function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#1d4ed8"/><path d="M36 32h56v64H36z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><line x1="48" y1="52" x2="80" y2="52" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="48" y1="70" x2="72" y2="70" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`;
+      const iconDataUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+
+      const manifest = {
+        name: "Udhar Khata Book",
+        short_name: "UdharKhata",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f1f5f9",
+        theme_color: "#1d4ed8",
+        icons: [{
+          src: iconDataUrl,
+          sizes: "128x128",
+          type: "image/svg+xml"
+        }]
+      };
+      const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(mBlob);
+      document.head.appendChild(link);
+
+      if ('serviceWorker' in navigator) {
+        const sw = `
+          self.addEventListener('install', () => self.skipWaiting());
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => new Response("Offline")));
+          });
+        `;
+        const swBlob = new Blob([sw], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    let deferredPrompt;
+    let popupBannerShown = false;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    function showInstallPopupBanner() {
+      if (isStandalone || popupBannerShown) return;
+      popupBannerShown = true;
+      document.getElementById('installPopupBanner').classList.remove('hide');
+    }
+
+    function closeInstallPopupBanner() {
+      document.getElementById('installPopupBanner').classList.add('hide');
+    }
+
+    async function handleInstallClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          document.getElementById('installBanner').classList.add('hide');
+          closeInstallPopupBanner();
+        }
+        deferredPrompt = null;
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        const sub = document.getElementById('popupBannerSub');
+        if (isIOS) {
+          sub.textContent = 'Safari me Share > Add to Home Screen dabayein';
+        } else {
+          sub.textContent = 'Browser menu (⋮) > Install app par click karein';
+        }
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').classList.remove('hide');
+      showInstallPopupBanner();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('installBanner').classList.add('hide');
+      closeInstallPopupBanner();
+      deferredPrompt = null;
+    });
+
+    document.getElementById('installBtn').addEventListener('click', () => {
+      popupBannerShown = false;
+      showInstallPopupBanner();
+      handleInstallClick();
+    });
+
+    document.getElementById('popupBannerInstallBtn').addEventListener('click', handleInstallClick);
+
+    function formatIST(dateVal) {
+      if (!dateVal) {
+        return new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date());
+      }
+
+      const str = String(dateVal).trim();
+      if (/^\d{2}\s[A-Za-z]{3}\s\d{4}/.test(str)) {
+        return str;
+      }
+
+      const parsed = new Date(str);
+      if (isNaN(parsed.getTime())) return str;
+
+      return new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      }).format(parsed);
+    }
+
+    function formatINR(num) {
+      const n = Number(num || 0);
+      return "₹ " + n.toLocaleString('en-IN');
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.onload = () => {
+      if (currentUser) showDashboard();
+      if (!isStandalone) {
+        setTimeout(() => {
+          showInstallPopupBanner();
+        }, 400);
+      }
+    };
+
+    function showLoader(show) {
+      document.getElementById('loadingOverlay').classList.toggle('hide', !show);
+    }
+
+    function backToLoginPage() {
+      document.getElementById('otpPage').classList.add('hide');
+      document.getElementById('loginPage').classList.remove('hide');
+      document.getElementById('authOtp').value = '';
+      document.getElementById('regName').value = '';
+      document.getElementById('registerSection').classList.add('hide');
+      document.getElementById('registerBtn').classList.add('hide');
+      document.getElementById('loginBtn').classList.remove('hide');
+    }
+
+    async function callApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function generateAutoOtp() {
+      const mobile = document.getElementById('authMobile').value.trim();
+      if (!/^\d{10}$/.test(mobile)) return alert("Sahi 10-digit mobile number dalein");
+
+      document.getElementById('authToast').classList.add('hide');
+
+      showLoader(true);
+      const res = await callApi({ action: 'send_otp', mobile });
+      showLoader(false);
+
+      if (res.status === 'success') {
+        document.getElementById('loginPage').classList.add('hide');
+        document.getElementById('otpPage').classList.remove('hide');
+        document.getElementById('otpMobileDisplay').textContent = "+91 " + mobile;
+        document.getElementById('authOtp').value = res.otp;
+        document.getElementById('registerSection').classList.add('hide');
+        document.getElementById('registerBtn').classList.add('hide');
+        document.getElementById('loginBtn').classList.remove('hide');
+      } else {
+        alert(res.message);
+      }
+    }
+
+    async function verifyOtpAndProceed() {
+      const mobile = document.getElementById('authMobile').value.trim();
+      const otp = document.getElementById('authOtp').value.trim();
+      if (!/^\d{10}$/.test(mobile) || !otp) {
+        return alert("OTP missing hai, kripya dobara Get OTP karein");
+      }
+
+      showLoader(true);
+      const res = await callApi({ action: 'verify_otp', mobile, otp });
+      showLoader(false);
+
+      if (res.status === 'success') {
+        if (res.registered) {
+          currentUser = res.user;
+          localStorage.setItem('udhar_user', JSON.stringify(currentUser));
+          showDashboard();
+        } else {
+          document.getElementById('loginBtn').classList.add('hide');
+          document.getElementById('registerSection').classList.remove('hide');
+          document.getElementById('registerBtn').classList.remove('hide');
+          document.getElementById('regName').focus();
+        }
+      } else {
+        alert(res.message);
+      }
+    }
+
+    async function handleRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const mobile = document.getElementById('authMobile').value.trim();
+      if (!name) return alert("Apna naam likhein");
+
+      showLoader(true);
+      const res = await callApi({ action: 'register', name, mobile });
+      showLoader(false);
+
+      if (res.status === 'success') {
+        backToLoginPage();
+        const toast = document.getElementById('authToast');
+        toast.textContent = "Registration Success! Ab Login karne ke liye Get OTP par click karein.";
+        toast.classList.remove('hide');
+      } else {
+        alert(res.message);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('udhar_user');
+      location.reload();
+    }
+
+    async function showDashboard() {
+      document.getElementById('loginPage').classList.add('hide');
+      document.getElementById('otpPage').classList.add('hide');
+      document.getElementById('allUdharPage').classList.add('hide');
+      document.getElementById('dashboardPage').classList.remove('hide');
+      document.getElementById('userNameDisplay').textContent = currentUser.name;
+      await loadDashboardData();
+    }
+
+    async function loadDashboardData() {
+      showLoader(true);
+      const res = await callApi({ action: 'get_dashboard', userId: currentUser.userId });
+      showLoader(false);
+
+      if (res.status === 'success') {
+        allTransactions = res.transactions || [];
+        document.getElementById('totalDueAmount').textContent = formatINR(res.totalDue);
+        renderEntries(allTransactions, 'entriesContainer');
+      } else {
+        alert(res.message || "Data load nahi ho paya");
+      }
+    }
+
+    function renderEntries(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!list || list.length === 0) {
+        container.innerHTML = `<div class="empty-state">Abhi koi entry nahi hai</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const isUdhar = item.type === 'UDHAR';
+        return `
+          <div class="entry-card">
+            <div class="entry-left">
+              <div class="entry-top-row">
+                <span class="badge ${isUdhar ? 'badge-udhar' : 'badge-paid'}">${escapeHtml(item.type)}</span>
+              </div>
+              <p class="entry-desc">${escapeHtml(item.description || (isUdhar ? 'Udhar Entry' : 'Payment Received'))}</p>
+              <p class="entry-date">${escapeHtml(formatIST(item.date))}</p>
             </div>
-            
-            <button id="spinBtn" onclick="startSpin()" style="display: block; margin: 0 auto; max-width: 250px; padding: 15px; font-size: 18px; border-radius: 30px; box-shadow: 0 4px 10px rgba(74, 144, 226, 0.4);">SPIN & EARN</button>
-        </div>
-
-        <div id="referSubView" class="sub-view" style="display:none;">
-            <h2 style="text-align:center; margin-bottom: 20px;">Refer & Earn</h2>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <p style="color:#666; font-size:14px;">Total Referrals</p>
-                    <div class="stat-val" id="statReferrals">0</div>
-                </div>
-                <div class="stat-card">
-                    <p style="color:#666; font-size:14px;">Total Rewards</p>
-                    <div class="stat-val">₹<span id="statEarned">0</span></div>
-                </div>
+            <div class="entry-right">
+              <p class="entry-amt ${isUdhar ? 'amt-udhar' : 'amt-paid'}">
+                ${isUdhar ? '+' : '-'} ${formatINR(item.amount)}
+              </p>
+              <span class="entry-bal">Bal: ${formatINR(item.balanceAfter)}</span>
             </div>
+          </div>
+        `;
+      }).join('');
+    }
 
-            <div style="background:var(--white); padding:25px 20px; border-radius:12px; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-                <h3 style="color:#333;">Your Referral Code</h3>
-                <h1 style="color:var(--primary); letter-spacing: 3px; margin: 15px 0; background: #f0f7ff; padding: 10px; border-radius: 8px; border: 2px dashed var(--primary);" id="myReferCode">---</h1>
-                <p style="color:#666; font-size: 14px; margin-bottom: 20px;">Share this code with your friends and get instant bonus when they join!</p>
-                <button onclick="shareApp()">Share Link Now</button>
-            </div>
-        </div>
+    function openAllUdharPage() {
+      document.getElementById('dashboardPage').classList.add('hide');
+      document.getElementById('allUdharPage').classList.remove('hide');
+      renderEntries(allTransactions, 'allUdharContainer');
+      window.scrollTo(0, 0);
+    }
 
-        <div id="manageSubView" class="sub-view" style="display:none;">
-            <h2 style="margin-bottom: 20px;">Manage Account</h2>
-            
-            <div class="menu-item" onclick="fetchTransactions()">
-                <span>📄 All Transactions</span> <span>❯</span>
-            </div>
-            <div class="menu-item" onclick="openWithdrawModal()">
-                <span>💸 Withdrawal Request</span> <span>❯</span>
-            </div>
-            <div class="menu-item" onclick="updateKyc()">
-                <span>🛡️ KYC Verification</span> <span id="kycStatus" style="font-size:14px; padding: 4px 8px; background: #ffeaa7; border-radius: 12px; color: #d35400;">Pending</span>
-            </div>
-            <div class="menu-item" onclick="supportEmail()">
-                <span>🎧 Help & Support</span> <span>❯</span>
-            </div>
-            <div class="menu-item" style="color:var(--orange);" onclick="logout()">
-                <span style="font-weight:bold;">🚪 Logout</span>
-            </div>
-        </div>
-    </div>
+    function closeAllUdharPage() {
+      document.getElementById('allUdharPage').classList.add('hide');
+      document.getElementById('dashboardPage').classList.remove('hide');
+      window.scrollTo(0, 0);
+    }
 
-    <div class="bottom-nav" id="appFooter" style="display:none;">
-        <button class="nav-btn active" onclick="switchTab('homeSubView', this)">🏠<br>Home</button>
-        <button class="nav-btn" onclick="switchTab('referSubView', this)">👥<br>Refer</button>
-        <button class="nav-btn" onclick="switchTab('manageSubView', this)">⚙️<br>Manage</button>
-    </div>
+    function openModal(type) {
+      document.getElementById('txType').value = type;
+      const isUdhar = type === 'UDHAR';
+      document.getElementById('modalTitle').textContent = isUdhar ? 'Add Udhar' : 'Add Payment (Paid)';
+      const saveBtn = document.getElementById('saveTxBtn');
+      saveBtn.className = `btn ${isUdhar ? 'btn-danger' : 'btn-success'}`;
+      document.getElementById('txModal').classList.remove('hide');
+      document.getElementById('txAmount').focus();
+    }
 
-    <div class="modal" id="alertModal">
-        <div class="modal-content">
-            <h3 id="modalTitle" style="color:var(--primary);">Alert</h3>
-            <p id="modalMessage" style="margin: 15px 0; font-size:16px; color:#555;"></p>
-            <button onclick="closeModal('alertModal')">OK</button>
-        </div>
-    </div>
+    function closeModal() {
+      document.getElementById('txModal').classList.add('hide');
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txDesc').value = '';
+    }
 
-    <div class="modal" id="withdrawModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('withdrawModal')">&times;</span>
-            <h3 style="color:var(--primary); margin-bottom:10px;">Withdraw Funds</h3>
-            <p style="font-size:14px; color:#666; margin-bottom:15px;">Available Balance: <b>₹<span id="withdrawBal">0</span></b></p>
-            <input type="number" id="withdrawAmt" placeholder="Enter Amount (₹)" min="1">
-            <button onclick="submitWithdrawal()" style="margin-top:15px;">Submit Request</button>
-        </div>
-    </div>
+    async function submitTransaction() {
+      const type = document.getElementById('txType').value;
+      const amount = document.getElementById('txAmount').value.trim();
+      const description = document.getElementById('txDesc').value.trim();
 
-    <div class="modal" id="txnModal">
-        <div class="modal-content" style="max-height: 90vh;">
-            <span class="close-modal" onclick="closeModal('txnModal')">&times;</span>
-            <h3 style="color:var(--primary); margin-bottom:15px; text-align:left;">Transaction History</h3>
-            <div id="txnList" class="txn-list">
-                </div>
-        </div>
-    </div>
+      if (!amount || Number(amount) <= 0) {
+        return alert("Sahi amount dalein");
+      }
 
-    <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzLIgFmTYEHIuMdt2gWVpm9YQYUI39zwuMzt00QgQlbJBq5qJjXAbMNCls0LcXQbEDIXw/exec"; 
-        
-        let currentUser = {};
-        let appSettings = {};
-        const spinPrizes = [5, 10, 2, 50, 1, 20]; 
+      closeModal();
+      showLoader(true);
+      const res = await callApi({
+        action: 'add_transaction',
+        userId: currentUser.userId,
+        customerName: currentUser.name || 'Self',
+        description,
+        type,
+        amount
+      });
+      showLoader(false);
 
-        function showLoader() { document.getElementById('loader').style.display = 'flex'; }
-        function hideLoader() { document.getElementById('loader').style.display = 'none'; }
-
-        function togglePassword(inputId, iconElement) {
-            const input = document.getElementById(inputId);
-            if(input.type === "password") { input.type = "text"; iconElement.innerText = "🙈"; } 
-            else { input.type = "password"; iconElement.innerText = "👁️"; }
-        }
-
-        function switchView(viewId) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
-            
-            if(viewId === 'dashboardView') {
-                document.getElementById('appHeader').style.display = 'flex';
-                document.getElementById('appFooter').style.display = 'flex';
-                document.getElementById('topUserName').innerText = currentUser.name;
-                document.getElementById('topWallet').innerText = currentUser.wallet;
-                document.getElementById('myReferCode').innerText = currentUser.referCode;
-                document.getElementById('statReferrals').innerText = currentUser.totalReferrals || 0;
-                document.getElementById('statEarned').innerText = currentUser.referEarned || 0;
-                updateKycUI();
-                fetchSettings();
-            } else {
-                document.getElementById('appHeader').style.display = 'none';
-                document.getElementById('appFooter').style.display = 'none';
-            }
-        }
-
-        function switchTab(tabId, btnElement) {
-            document.querySelectorAll('.sub-view').forEach(v => v.style.display = 'none');
-            document.getElementById(tabId).style.display = 'block';
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            btnElement.classList.add('active');
-        }
-
-        function showModal(title, msg) {
-            document.getElementById('modalTitle').innerHTML = title;
-            document.getElementById('modalMessage').innerHTML = msg;
-            document.getElementById('alertModal').style.display = 'flex';
-        }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-        async function apiCall(data) {
-            showLoader();
-            try {
-                const response = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
-                hideLoader(); return await response.json();
-            } catch (error) {
-                hideLoader(); showModal("Error", "Network error. Please try again."); return null;
-            }
-        }
-
-        async function register() {
-            const data = {
-                action: "register",
-                name: document.getElementById('regName').value, email: document.getElementById('regEmail').value,
-                mobile: document.getElementById('regMobile').value, password: document.getElementById('regPass').value,
-                referralCode: document.getElementById('regRefer').value
-            };
-            if(!data.name || !data.email || !data.mobile || !data.password) return showModal("Error", "Fill all required fields");
-            
-            const res = await apiCall(data);
-            if(res && res.success) {
-                showModal("Success!", `Registration Successful!<br><br><b>User ID:</b> ${res.userId}<br><b>Password:</b> ${res.password}`);
-                switchView('loginView');
-            } else if (res) showModal("Failed", res.message);
-        }
-
-        async function login() {
-            const res = await apiCall({ action: "login", loginId: document.getElementById('loginId').value, password: document.getElementById('loginPass').value });
-            if(res && res.success) { currentUser = res.user; switchView('dashboardView'); } 
-            else showModal("Login Failed", res ? res.message : "Error connecting.");
-        }
-
-        async function recoverPassword() {
-            const res = await apiCall({ action: "forgotPassword", mobile: document.getElementById('fgtMobile').value, email: document.getElementById('fgtEmail').value });
-            if(res && res.success) showModal("Password Found", `Your Password is:<br><br><b>${res.password}</b>`);
-            else showModal("Error", res ? res.message : "Details not found.");
-        }
-
-        async function fetchSettings() {
-            const res = await apiCall({ action: "getSettings" });
-            if(res && res.success) appSettings = res.data;
-        }
-
-        function startSpin() {
-            const btn = document.getElementById('spinBtn');
-            const wheel = document.getElementById('wheel');
-            btn.disabled = true; btn.innerText = "Spinning...";
-
-            const targetSlice = Math.floor(Math.random() * 6); 
-            const rewardAmount = spinPrizes[targetSlice];
-            
-            const sliceDegree = 360 / 6;
-            const targetDegree = 1800 + (360 - (targetSlice * sliceDegree)) - (sliceDegree/2);
-            
-            wheel.style.transform = `rotate(${targetDegree}deg)`;
-            
-            setTimeout(async () => {
-                const res = await apiCall({ action: "addReward", userId: currentUser.userId, type: "Spin Bonus", amount: rewardAmount });
-                
-                if(res && res.success) {
-                    currentUser.wallet = res.newBalance;
-                    document.getElementById('topWallet').innerText = currentUser.wallet;
-                    showModal("🎉 You Won!", `Congratulations! You won <b>₹${rewardAmount}</b>.`);
-                } else {
-                    showModal("Oops", "Something went wrong saving your reward.");
-                }
-                
-                wheel.style.transition = "none";
-                wheel.style.transform = `rotate(${targetDegree % 360}deg)`;
-                setTimeout(() => wheel.style.transition = "transform 4s cubic-bezier(0.2, 0.8, 0.2, 1)", 50);
-                
-                btn.disabled = false; btn.innerText = "SPIN & EARN";
-            }, 4200);
-        }
-
-        async function fetchTransactions() {
-            const res = await apiCall({ action: "getTransactions", userId: currentUser.userId });
-            if(res && res.success) {
-                const list = document.getElementById('txnList');
-                list.innerHTML = "";
-                if(res.data.length === 0) list.innerHTML = "<p style='text-align:center; color:#888;'>No transactions found.</p>";
-                
-                res.data.forEach(t => {
-                    let colorClass = t.type === "Withdrawal" ? "text-orange" : "text-green";
-                    let sign = t.type === "Withdrawal" ? "-" : "+";
-                    list.innerHTML += `
-                    <div class="txn-item">
-                        <div>
-                            <p style="font-weight:bold; color:#333;">${t.type}</p>
-                            <p style="font-size:12px; color:#888;">${t.date} • ${t.status}</p>
-                        </div>
-                        <div class="txn-amt ${colorClass}">${sign}₹${t.amount}</div>
-                    </div>`;
-                });
-                document.getElementById('txnModal').style.display = 'flex';
-            }
-        }
-
-        function openWithdrawModal() {
-            document.getElementById('withdrawBal').innerText = currentUser.wallet;
-            document.getElementById('withdrawAmt').value = "";
-            document.getElementById('withdrawModal').style.display = 'flex';
-        }
-
-        async function submitWithdrawal() {
-            if(currentUser.kyc !== "Verified") return showModal("KYC Required", "Please complete your KYC (UPI ID) from the Manage page before withdrawing.");
-            
-            const amt = parseFloat(document.getElementById('withdrawAmt').value);
-            if(!amt || amt <= 0) return alert("Enter valid amount");
-            if(amt > parseFloat(currentUser.wallet)) return alert("Insufficient Balance");
-
-            closeModal('withdrawModal');
-            const res = await apiCall({ action: "requestWithdrawal", userId: currentUser.userId, amount: amt });
-            
-            if(res && res.success) {
-                currentUser.wallet = res.newBalance;
-                document.getElementById('topWallet').innerText = currentUser.wallet;
-                showModal("Success", `Withdrawal request for ₹${amt} submitted successfully. Status is Pending.`);
-            } else {
-                showModal("Error", res.message);
-            }
-        }
-
-        async function updateKyc() {
-            if(currentUser.kyc === "Verified") return showModal("KYC Verified", "Your UPI is verified: " + currentUser.upi);
-            let upi = prompt("Enter your UPI ID (eg: mobile@upi) for verification:");
-            if(upi) {
-                const res = await apiCall({ action: "updateKYC", userId: currentUser.userId, upi: upi });
-                if(res && res.success) {
-                    currentUser.kyc = "Verified"; currentUser.upi = upi; updateKycUI();
-                    showModal("Success", "UPI Linked Successfully!");
-                }
-            }
-        }
-
-        function updateKycUI() {
-            const kycSt = document.getElementById('kycStatus');
-            if(currentUser.kyc === "Verified") {
-                kycSt.innerHTML = `✅ Verified`;
-                kycSt.style.background = "#d4efdf"; kycSt.style.color = "#196f3d";
-            }
-        }
-
-        function supportEmail() {
-            const mail = appSettings.SupportEmail || "support@wincash.com";
-            window.location.href = `mailto:${mail}?subject=Support: ${currentUser.userId}&body=Hi Wincash Team,%0D%0A%0D%0AMy User ID: ${currentUser.userId}%0D%0AQuery:%0D%0A`;
-        }
-
-        function shareApp() {
-            const text = `Earn Real Cash daily with Wincash! Sign up using my Refer Code: ${currentUser.referCode} and get bonus.`;
-            if (navigator.share) navigator.share({ title: 'Wincash App', text: text });
-            else prompt("Copy this message to share:", text);
-        }
-
-        function logout() { currentUser = {}; switchView('loginView'); }
-    </script>
+      if (res.status === 'success') {
+        await loadDashboardData();
+      } else {
+        alert(res.message);
+      }
+    }
+  </script>
 </body>
 </html>
