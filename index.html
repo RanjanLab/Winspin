@@ -912,7 +912,7 @@
         </button>
         <div>
           <h2 class="subpage-title">All Entries</h2>
-          <p class="subpage-sub">Udhar aur Paid sabhi entries (India Time)</p>
+          <p class="subpage-sub">Udhar aur Paid sabhi entries</p>
         </div>
       </div>
 
@@ -1112,7 +1112,7 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         const swCode = `
-          const CACHE_NAME = 'udhar-khata-cache-v1';
+          const CACHE_NAME = 'udhar-khata-cache-v2';
           self.addEventListener('install', (event) => {
             event.waitUntil(
               caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
@@ -1144,6 +1144,7 @@
         navigator.serviceWorker.register(swUrl, { scope: './' })
           .then((reg) => {
             window.__swRegistered = Boolean(reg);
+            reg.update().catch(() => {});
           })
           .catch(() => {
             window.__swRegistered = false;
@@ -1225,21 +1226,21 @@
 
     document.getElementById('popupBannerInstallBtn').addEventListener('click', handleInstallClick);
 
-    // Google Sheet me jaisa date-time likha hai bilkul wahi exact value dikhane ke liye
+    // Google Sheet me jaisa date-time hai bilkul wahi dikhane ke liye (bina timezone shift kiye)
     function formatSheetDate(dateVal) {
       if (dateVal === null || dateVal === undefined) return '';
       const str = String(dateVal).trim();
       if (!str) return '';
 
-      // Agar Apps Script ne Sheet ke cell ko ISO UTC string (jaise "2026-12-02T13:07:00.000Z") bhej diya hai,
-      // to uske exact date/time components (bina +5:30 timezone shift kiye) Sheet format me dikhayein:
-      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      // Case 1: ISO format like "2026-12-02T13:07:00.000Z" or "2026-12-02 13:07:00"
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
       if (isoMatch) {
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const year = isoMatch[1];
         const monthIdx = parseInt(isoMatch[2], 10) - 1;
         const day = isoMatch[3];
-        let hour24 = parseInt(isoMatch[4], 10);
+        const hour24 = parseInt(isoMatch[4], 10);
         const minute = isoMatch[5];
         const ampm = hour24 >= 12 ? 'PM' : 'AM';
         let hour12 = hour24 % 12;
@@ -1247,7 +1248,7 @@
         return `${day} ${months[monthIdx] || isoMatch[2]} ${year}, ${String(hour12).padStart(2, '0')}:${minute} ${ampm}`;
       }
 
-      // Agar pehle se plain text string hai (jaise "02 Dec 2026, 1:07 PM"), to waisa hi dikhayein
+      // Case 2: Already formatted string like "02 Dec 2026, 1:07 PM" -> return exact text
       return str;
     }
 
