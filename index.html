@@ -912,7 +912,7 @@
         </button>
         <div>
           <h2 class="subpage-title">All Entries</h2>
-          <p class="subpage-sub">Udhar aur Paid sabhi entries</p>
+          <p class="subpage-sub">Udhar aur Paid sabhi entries (India Time)</p>
         </div>
       </div>
 
@@ -1112,7 +1112,7 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         const swCode = `
-          const CACHE_NAME = 'udhar-khata-cache-v5';
+          const CACHE_NAME = 'udhar-khata-cache-v6';
           self.addEventListener('install', (event) => {
             self.skipWaiting();
           });
@@ -1218,29 +1218,61 @@
 
     document.getElementById('popupBannerInstallBtn').addEventListener('click', handleInstallClick);
 
-    // Sheet me jaisa date-time hai wahi dikhane ke liye (bina timezone shift kiye)
-    function formatSheetDate(dateVal) {
-      if (dateVal === null || dateVal === undefined) return '';
+    function formatISTDateObj(dateObj) {
+      return new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      }).format(dateObj);
+    }
+
+    function parseDateSafe(dateVal) {
+      if (!dateVal) return new Date();
+      if (dateVal instanceof Date) return isNaN(dateVal.getTime()) ? new Date() : dateVal;
+
       const str = String(dateVal).trim();
-      if (!str) return '';
+      if (!str) return new Date();
 
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*(AM|PM))?)?$/i);
+      if (dmyMatch) {
+        const day = Number(dmyMatch[1]);
+        const month = Number(dmyMatch[2]) - 1;
+        const year = Number(dmyMatch[3]);
+        let hours = dmyMatch[4] !== undefined ? Number(dmyMatch[4]) : 0;
+        const minutes = dmyMatch[5] !== undefined ? Number(dmyMatch[5]) : 0;
+        const seconds = dmyMatch[6] !== undefined ? Number(dmyMatch[6]) : 0;
+        const period = dmyMatch[7] ? dmyMatch[7].toUpperCase() : '';
 
-      // ISO string like "2026-12-02T13:07:00.000Z" -> bina +5:30 jode exact components se format
-      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
-      if (isoMatch) {
-        const year = isoMatch[1];
-        const monthIdx = parseInt(isoMatch[2], 10) - 1;
-        const day = isoMatch[3];
-        const hour24 = parseInt(isoMatch[4], 10);
-        const minute = isoMatch[5];
-        const ampm = hour24 >= 12 ? 'PM' : 'AM';
-        let hour12 = hour24 % 12;
-        if (hour12 === 0) hour12 = 12;
-        return `${day} ${months[monthIdx] || isoMatch[2]} ${year}, ${String(hour12).padStart(2, '0')}:${minute} ${ampm}`;
+        if (period === 'PM' && hours < 12) hours += 12;
+        if (period === 'AM' && hours === 12) hours = 0;
+
+        const istIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}+05:30`;
+        const d = new Date(istIso);
+        if (!isNaN(d.getTime())) return d;
       }
 
+      if (/^\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(str)) {
+        const normalized = str.replace(' ', 'T') + '+05:30';
+        const d = new Date(normalized);
+        if (!isNaN(d.getTime())) return d;
+      }
+
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) return parsed;
+
       return str;
+    }
+
+    function formatIST(dateVal) {
+      const parsed = parseDateSafe(dateVal);
+      if (parsed instanceof Date) {
+        return formatISTDateObj(parsed);
+      }
+      return String(parsed);
     }
 
     function formatINR(num) {
@@ -1256,19 +1288,58 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Ensure ANY entry (UDHAR or PAID) always appears at the very top (latest entry first)
+    // Normalize item fields safely even if API response fields are shifted
+    function normalizeTxItem(item) {
+      const rawType = String((item && item.type) || '').trim().toUpperCase();
+      let type = 'UDHAR';
+      let amount = Number((item && item.amount) || 0);
+      let description = item && item.description !== undefined ? String(item.description) : '';
+      let balanceAfter = item && item.balanceAfter !== undefined ? item.balanceAfter : 0;
+
+      if (rawType === 'PAID' || rawType === 'UDHAR') {
+        type = rawType;
+      } else if (!isNaN(Number(rawType)) && rawType !== '') {
+        // Fallback if type got numeric amount (e.g. "50") and description got "UDHAR"/"PAID"
+        amount = Number(rawType);
+        const descUpper = description.trim().toUpperCase();
+        if (descUpper === 'PAID' || descUpper === 'UDHAR') {
+          type = descUpper;
+          description = item && item.amount !== undefined && isNaN(Number(item.amount))
+            ? String(item.amount)
+            : (type === 'UDHAR' ? 'Udhar Entry' : 'Payment Received');
+        }
+      }
+
+      return {
+        ...item,
+        type,
+        amount,
+        description,
+        balanceAfter,
+        date: item && item.date
+      };
+    }
+
+    // Ensure ANY entry (UDHAR or PAID) always appears at the very top
     function sortEntriesLatestFirst(list) {
-      const arr = Array.isArray(list) ? [...list] : [];
+      const arr = Array.isArray(list) ? list.map(normalizeTxItem) : [];
       return arr
         .map((item, idx) => ({ item, idx }))
         .sort((a, b) => {
-          const rawIdA = String((a.item && (a.item.txId || a.item.id)) || '');
-          const rawIdB = String((b.item && (b.item.txId || b.item.id)) || '');
-          const numA = Number(rawIdA.replace(/\D/g, ''));
-          const numB = Number(rawIdB.replace(/\D/g, ''));
-          if (numA && numB && numA !== numB) {
-            return numB - numA;
+          const idA = Number(String((a.item && (a.item.txId || a.item.id)) || '').replace(/\D/g, ''));
+          const idB = Number(String((b.item && (b.item.txId || b.item.id)) || '').replace(/\D/g, ''));
+          if (!isNaN(idA) && !isNaN(idB) && idA !== idB) {
+            return idB - idA;
           }
+
+          const dA = a.item && a.item.date ? parseDateSafe(a.item.date) : null;
+          const dB = b.item && b.item.date ? parseDateSafe(b.item.date) : null;
+          const tA = dA instanceof Date ? dA.getTime() : NaN;
+          const tB = dB instanceof Date ? dB.getTime() : NaN;
+          if (!isNaN(tA) && !isNaN(tB) && tA !== tB) {
+            return tB - tA;
+          }
+
           return b.idx - a.idx;
         })
         .map(entry => entry.item);
@@ -1418,7 +1489,8 @@
         return;
       }
 
-      container.innerHTML = sortedList.map(item => {
+      container.innerHTML = sortedList.map(raw => {
+        const item = normalizeTxItem(raw);
         const isUdhar = item.type === 'UDHAR';
         return `
           <div class="entry-card">
@@ -1427,7 +1499,7 @@
                 <span class="badge ${isUdhar ? 'badge-udhar' : 'badge-paid'}">${escapeHtml(item.type)}</span>
               </div>
               <p class="entry-desc">${escapeHtml(item.description || (isUdhar ? 'Udhar Entry' : 'Payment Received'))}</p>
-              <p class="entry-date">${escapeHtml(formatSheetDate(item.date))}</p>
+              <p class="entry-date">${escapeHtml(formatIST(item.date))}</p>
             </div>
             <div class="entry-right">
               <p class="entry-amt ${isUdhar ? 'amt-udhar' : 'amt-paid'}">
