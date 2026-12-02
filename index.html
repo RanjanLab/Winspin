@@ -1112,7 +1112,7 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         const swCode = `
-          const CACHE_NAME = 'udhar-khata-cache-v3';
+          const CACHE_NAME = 'udhar-khata-cache-v5';
           self.addEventListener('install', (event) => {
             self.skipWaiting();
           });
@@ -1126,7 +1126,7 @@
           self.addEventListener('fetch', (event) => {
             if (event.request.method !== 'GET') return;
             event.respondWith(
-              fetch(new Request(event.request.url, { cache: 'no-store' }))
+              fetch(event.request, { cache: 'no-store' })
                 .catch(() => caches.match(event.request).then((cached) => cached || new Response('Offline', { status: 503 })))
             );
           });
@@ -1218,7 +1218,7 @@
 
     document.getElementById('popupBannerInstallBtn').addEventListener('click', handleInstallClick);
 
-    // Google Sheet me jaisa date-time hai bilkul wahi dikhane ke liye (bina timezone shift kiye)
+    // Sheet me jaisa date-time hai wahi dikhane ke liye (bina timezone shift kiye)
     function formatSheetDate(dateVal) {
       if (dateVal === null || dateVal === undefined) return '';
       const str = String(dateVal).trim();
@@ -1226,7 +1226,7 @@
 
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-      // Case 1: ISO format like "2026-12-02T13:07:00.000Z" or "2026-12-02 13:07:00"
+      // ISO string like "2026-12-02T13:07:00.000Z" -> bina +5:30 jode exact components se format
       const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
       if (isoMatch) {
         const year = isoMatch[1];
@@ -1240,7 +1240,6 @@
         return `${day} ${months[monthIdx] || isoMatch[2]} ${year}, ${String(hour12).padStart(2, '0')}:${minute} ${ampm}`;
       }
 
-      // Case 2: Already formatted string like "02 Dec 2026, 1:07 PM" -> return exact text
       return str;
     }
 
@@ -1303,9 +1302,11 @@
     }
 
     async function callApi(payload) {
-      const res = await fetch(API_URL, {
+      const urlWithBust = `${API_URL}${API_URL.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+      const res = await fetch(urlWithBust, {
         method: 'POST',
-        body: JSON.stringify(payload)
+        cache: 'no-store',
+        body: JSON.stringify({ ...payload, _ts: Date.now() })
       });
       return await res.json();
     }
