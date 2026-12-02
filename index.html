@@ -193,56 +193,67 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    /* Full-Screen Auth Screens */
+    /* Full-Screen Auth Screens - Fixed in Viewport Without Page Scroll or Clipping */
     .auth-screen {
       flex: 1;
-      min-height: 100dvh;
+      height: calc(100dvh - var(--kb-offset));
+      min-height: calc(100dvh - var(--kb-offset));
+      max-height: calc(100dvh - var(--kb-offset));
       background: var(--card);
-      padding: 28px 20px 24px 20px;
+      padding: 20px 20px calc(18px + env(safe-area-inset-bottom, 0px)) 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
+      overscroll-behavior: none;
     }
 
     .auth-top-group {
       width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
     }
 
     .auth-bottom-group {
       width: 100%;
-      padding-top: 16px;
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .brand-box {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
     }
 
     .brand-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       background: var(--primary-light);
       color: var(--primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--text);
     }
 
     .brand-sub {
-      margin: 5px 0 0 0;
-      font-size: 13.5px;
+      margin: 4px 0 0 0;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -250,11 +261,11 @@
       background: var(--success-bg);
       color: var(--success);
       border: 1px solid #bbf7d0;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
@@ -265,11 +276,11 @@
       background: var(--primary-light);
       border: 1px solid #bfdbfe;
       color: var(--primary-dark);
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 12px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .link-btn {
@@ -290,20 +301,24 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--muted);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .input-control {
       width: 100%;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border: 1.5px solid #cbd5e1;
       border-radius: 13px;
       font-size: 16px;
       color: var(--text);
       background: #fff;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       outline: none;
       transition: border-color 0.2s;
+    }
+
+    .auth-screen .input-control:last-child {
+      margin-bottom: 0;
     }
 
     .input-control:focus {
@@ -314,25 +329,25 @@
       background: #f8fafc !important;
       text-align: center;
       font-weight: 800;
-      font-size: 22px;
+      font-size: 21px;
       letter-spacing: 8px;
       color: var(--success) !important;
     }
 
     .reg-box {
-      margin-top: 8px;
-      padding-top: 16px;
+      margin-top: 6px;
+      padding-top: 12px;
       border-top: 1.5px dashed #cbd5e1;
     }
 
     .reg-hint {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--primary-dark);
       background: var(--primary-light);
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 11px;
-      margin: 0 0 14px 0;
+      margin: 0 0 10px 0;
     }
 
     .btn {
@@ -800,7 +815,7 @@
     <!-- PAGE 2: OTP & CONDITIONAL REGISTRATION PAGE -->
     <div id="otpPage" class="auth-screen hide">
       <div class="auth-top-group">
-        <div class="brand-box" style="margin-bottom: 18px;">
+        <div class="brand-box" style="margin-bottom: 14px;">
           <h1 class="brand-title" style="font-size: 22px;">OTP Verification</h1>
           <p class="brand-sub">OTP automatic fill ho gaya hai</p>
         </div>
@@ -816,7 +831,7 @@
         <div id="registerSection" class="reg-box hide">
           <p class="reg-hint">Yeh number registered nahi hai. Apna naam dalkar register karein:</p>
           <label class="field-label">Poora Naam (Full Name)</label>
-          <input type="text" id="regName" placeholder="Apna naam likhein" class="input-control" style="margin-bottom: 6px;">
+          <input type="text" id="regName" placeholder="Apna naam likhein" class="input-control" style="margin-bottom: 0;">
         </div>
       </div>
 
@@ -975,13 +990,18 @@
     let currentUser = JSON.parse(localStorage.getItem('udhar_user')) || null;
     let allTransactions = [];
 
-    // Keyboard height adjustment via visualViewport so modal & Save button never hide behind keyboard
+    // Keyboard height adjustment via visualViewport so auth screens, modal & buttons never hide behind keyboard
     (function setupKeyboardGuard() {
       function updateKeyboardOffset() {
         if (!window.visualViewport) return;
         const vv = window.visualViewport;
         const offset = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
         document.documentElement.style.setProperty('--kb-offset', offset + 'px');
+
+        const authScreens = document.querySelectorAll('.auth-screen:not(.hide)');
+        authScreens.forEach(screen => {
+          screen.scrollTop = 0;
+        });
 
         const modalEl = document.getElementById('txModal');
         if (modalEl && !modalEl.classList.contains('hide') && offset > 0 && document.activeElement) {
@@ -1112,7 +1132,7 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         const swCode = `
-          const CACHE_NAME = 'udhar-khata-cache-v7';
+          const CACHE_NAME = 'udhar-khata-cache-v6';
           self.addEventListener('install', (event) => {
             self.skipWaiting();
           });
@@ -1288,14 +1308,45 @@
         .replace(/"/g, "&quot;");
     }
 
+    // Normalize item fields safely even if API response fields are shifted
+    function normalizeTxItem(item) {
+      const rawType = String((item && item.type) || '').trim().toUpperCase();
+      let type = 'UDHAR';
+      let amount = Number((item && item.amount) || 0);
+      let description = item && item.description !== undefined ? String(item.description) : '';
+      let balanceAfter = item && item.balanceAfter !== undefined ? item.balanceAfter : 0;
+
+      if (rawType === 'PAID' || rawType === 'UDHAR') {
+        type = rawType;
+      } else if (!isNaN(Number(rawType)) && rawType !== '') {
+        amount = Number(rawType);
+        const descUpper = description.trim().toUpperCase();
+        if (descUpper === 'PAID' || descUpper === 'UDHAR') {
+          type = descUpper;
+          description = item && item.amount !== undefined && isNaN(Number(item.amount))
+            ? String(item.amount)
+            : (type === 'UDHAR' ? 'Udhar Entry' : 'Payment Received');
+        }
+      }
+
+      return {
+        ...item,
+        type,
+        amount,
+        description,
+        balanceAfter,
+        date: item && item.date
+      };
+    }
+
     // Ensure ANY entry (UDHAR or PAID) always appears at the very top
     function sortEntriesLatestFirst(list) {
-      const arr = Array.isArray(list) ? [...list] : [];
+      const arr = Array.isArray(list) ? list.map(normalizeTxItem) : [];
       return arr
         .map((item, idx) => ({ item, idx }))
         .sort((a, b) => {
-          const idA = Number(a.item && a.item.id);
-          const idB = Number(b.item && b.item.id);
+          const idA = Number(String((a.item && (a.item.txId || a.item.id)) || '').replace(/\D/g, ''));
+          const idB = Number(String((b.item && (b.item.txId || b.item.id)) || '').replace(/\D/g, ''));
           if (!isNaN(idA) && !isNaN(idB) && idA !== idB) {
             return idB - idA;
           }
@@ -1314,6 +1365,7 @@
     }
 
     window.onload = () => {
+      window.scrollTo(0, 0);
       if (currentUser) showDashboard();
       if (!isStandalone) {
         setTimeout(() => {
@@ -1331,8 +1383,10 @@
         ignoreNextPopState = true;
         history.back();
       }
+      window.scrollTo(0, 0);
       document.getElementById('otpPage').classList.add('hide');
       document.getElementById('loginPage').classList.remove('hide');
+      document.getElementById('loginPage').scrollTop = 0;
       document.getElementById('authOtp').value = '';
       document.getElementById('regName').value = '';
       document.getElementById('registerSection').classList.add('hide');
@@ -1341,9 +1395,11 @@
     }
 
     async function callApi(payload) {
-      const res = await fetch(API_URL, {
+      const urlWithBust = `${API_URL}${API_URL.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+      const res = await fetch(urlWithBust, {
         method: 'POST',
-        body: JSON.stringify(payload)
+        cache: 'no-store',
+        body: JSON.stringify({ ...payload, _ts: Date.now() })
       });
       return await res.json();
     }
@@ -1359,8 +1415,10 @@
       showLoader(false);
 
       if (res.status === 'success') {
+        window.scrollTo(0, 0);
         document.getElementById('loginPage').classList.add('hide');
         document.getElementById('otpPage').classList.remove('hide');
+        document.getElementById('otpPage').scrollTop = 0;
         pushNavState('otp');
         document.getElementById('otpMobileDisplay').textContent = "+91 " + mobile;
         document.getElementById('authOtp').value = res.otp;
@@ -1455,7 +1513,8 @@
         return;
       }
 
-      container.innerHTML = sortedList.map(item => {
+      container.innerHTML = sortedList.map(raw => {
+        const item = normalizeTxItem(raw);
         const isUdhar = item.type === 'UDHAR';
         return `
           <div class="entry-card">
@@ -1540,7 +1599,6 @@
         amount
       });
       showLoader(false);
-
       if (res.status === 'success') {
         await loadDashboardData();
       } else {
