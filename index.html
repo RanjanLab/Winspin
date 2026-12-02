@@ -22,6 +22,7 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --kb-offset: 0px;
     }
 
     * {
@@ -667,7 +668,7 @@
       color: #bfdbfe;
     }
 
-    /* Modal */
+    /* Modal (Keyboard-Safe Above Virtual Keyboard) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -677,6 +678,8 @@
       align-items: flex-end;
       justify-content: center;
       padding: 14px;
+      padding-bottom: calc(14px + var(--kb-offset));
+      overflow-y: auto;
     }
 
     .modal-card {
@@ -686,13 +689,22 @@
       border-radius: 22px;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-height: calc(100dvh - var(--kb-offset) - 28px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: auto 0;
+    }
+
+    .modal-card .input-control {
+      margin-bottom: 12px;
+      padding: 11px 14px;
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-title {
@@ -957,6 +969,68 @@
     let currentUser = JSON.parse(localStorage.getItem('udhar_user')) || null;
     let allTransactions = [];
 
+    // Keyboard height adjustment via visualViewport so modal & Save button never hide behind keyboard
+    (function setupKeyboardGuard() {
+      function updateKeyboardOffset() {
+        if (!window.visualViewport) return;
+        const vv = window.visualViewport;
+        const offset = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
+        document.documentElement.style.setProperty('--kb-offset', offset + 'px');
+
+        const modalEl = document.getElementById('txModal');
+        if (modalEl && !modalEl.classList.contains('hide') && offset > 0 && document.activeElement) {
+          setTimeout(() => {
+            try {
+              document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            } catch (e) {}
+          }, 60);
+        }
+      }
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', updateKeyboardOffset);
+        window.visualViewport.addEventListener('scroll', updateKeyboardOffset);
+      }
+      window.addEventListener('resize', updateKeyboardOffset);
+    })();
+
+    // Mobile Back Button / Gesture Navigation Support
+    let ignoreNextPopState = false;
+    (function setupBackNavigation() {
+      history.replaceState({ view: 'root' }, '', location.href);
+
+      window.addEventListener('popstate', () => {
+        if (ignoreNextPopState) {
+          ignoreNextPopState = false;
+          return;
+        }
+
+        const txModal = document.getElementById('txModal');
+        if (txModal && !txModal.classList.contains('hide')) {
+          closeModal(true);
+          return;
+        }
+
+        const allUdharPage = document.getElementById('allUdharPage');
+        if (allUdharPage && !allUdharPage.classList.contains('hide')) {
+          closeAllUdharPage(true);
+          return;
+        }
+
+        const otpPage = document.getElementById('otpPage');
+        if (otpPage && !otpPage.classList.contains('hide')) {
+          backToLoginPage(true);
+          return;
+        }
+      });
+    })();
+
+    function pushNavState(viewName) {
+      try {
+        history.pushState({ view: viewName }, '', location.href);
+      } catch (e) {}
+    }
+
     // Single-file PWA Manifest & Service Worker (PNG Icon + SW Registration)
     (function setupPWA() {
       function createPngIconDataUrl(size) {
@@ -1203,7 +1277,11 @@
       document.getElementById('loadingOverlay').classList.toggle('hide', !show);
     }
 
-    function backToLoginPage() {
+    function backToLoginPage(fromPopState = false) {
+      if (!fromPopState && history.state && history.state.view === 'otp') {
+        ignoreNextPopState = true;
+        history.back();
+      }
       document.getElementById('otpPage').classList.add('hide');
       document.getElementById('loginPage').classList.remove('hide');
       document.getElementById('authOtp').value = '';
@@ -1234,6 +1312,7 @@
       if (res.status === 'success') {
         document.getElementById('loginPage').classList.add('hide');
         document.getElementById('otpPage').classList.remove('hide');
+        pushNavState('otp');
         document.getElementById('otpMobileDisplay').textContent = "+91 " + mobile;
         document.getElementById('authOtp').value = res.otp;
         document.getElementById('registerSection').classList.add('hide');
@@ -1350,11 +1429,16 @@
     function openAllUdharPage() {
       document.getElementById('dashboardPage').classList.add('hide');
       document.getElementById('allUdharPage').classList.remove('hide');
+      pushNavState('all_entries');
       renderEntries(allTransactions, 'allUdharContainer');
       window.scrollTo(0, 0);
     }
 
-    function closeAllUdharPage() {
+    function closeAllUdharPage(fromPopState = false) {
+      if (!fromPopState && history.state && history.state.view === 'all_entries') {
+        ignoreNextPopState = true;
+        history.back();
+      }
       document.getElementById('allUdharPage').classList.add('hide');
       document.getElementById('dashboardPage').classList.remove('hide');
       window.scrollTo(0, 0);
@@ -1367,10 +1451,19 @@
       const saveBtn = document.getElementById('saveTxBtn');
       saveBtn.className = `btn ${isUdhar ? 'btn-danger' : 'btn-success'}`;
       document.getElementById('txModal').classList.remove('hide');
+      pushNavState('tx_modal');
       document.getElementById('txAmount').focus();
     }
 
-    function closeModal() {
+    function closeModal(fromPopState = false) {
+      if (!fromPopState && history.state && history.state.view === 'tx_modal') {
+        ignoreNextPopState = true;
+        history.back();
+      }
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      document.documentElement.style.setProperty('--kb-offset', '0px');
       document.getElementById('txModal').classList.add('hide');
       document.getElementById('txAmount').value = '';
       document.getElementById('txDesc').value = '';
