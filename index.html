@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="EarnFlow">
@@ -14,6 +16,26 @@
       padding: 0;
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-x pan-y;
+    }
+
+    html, body {
+      touch-action: pan-x pan-y;
+      overscroll-behavior: none;
+    }
+
+    input:not([readonly]),
+    textarea:not([readonly]) {
+      -webkit-user-select: auto;
+      -moz-user-select: auto;
+      -ms-user-select: auto;
+      user-select: auto;
+      -webkit-touch-callout: none;
     }
 
     body {
@@ -109,6 +131,21 @@
     }
 
     .auth-action-inline .primary-full-btn {
+      margin-top: 0;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .auth-bottom-footer {
+      padding: 14px 20px calc(18px + env(safe-area-inset-bottom)) 20px;
+      background-color: #ffffff;
+      border-top: 1px solid #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .auth-bottom-footer .primary-full-btn {
       margin-top: 0;
       padding: 14px;
       border-radius: 12px;
@@ -258,7 +295,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 24px 20px 28px 20px;
+      padding: 32px 20px 28px 20px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -276,7 +313,8 @@
     .auth-heading-block p {
       font-size: 13.5px;
       color: #64748b;
-      line-height: 1.45;
+      line-height: 1.5;
+      text-wrap: pretty;
     }
 
     .mobile-input-wrap {
@@ -463,7 +501,7 @@
 
     /* Stable Balance Card Wrapper with Straight Half-Blue Background */
     .balance-section {
-      padding: 16px 20px 10px 20px;
+      padding: 16px 18px 12px 18px;
       flex-shrink: 0;
       background-color: #f8fafc;
       position: relative;
@@ -488,25 +526,39 @@
       z-index: 1;
       background-color: #ffffff;
       color: #0f172a;
-      border-radius: 18px;
-      padding: 20px 18px;
+      border-radius: 20px;
+      padding: 26px 20px;
+      min-height: 106px;
       border: 1px solid #e2e8f0;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .balance-info {
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s ease;
+    }
+
+    .balance-info:active {
+      opacity: 0.7;
     }
 
     .balance-info span {
-      font-size: 12px;
+      font-size: 13px;
       color: #64748b;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .balance-info h1 {
-      font-size: 24px;
+      font-size: 28px;
       font-weight: 700;
       color: #0f172a;
       letter-spacing: 0.3px;
@@ -516,38 +568,37 @@
     .balance-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
-    .withdraw-btn {
-      background-color: #2563eb;
+    .balance-arrow-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #ffffff;
       border: none;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24);
       transition: transform 0.15s ease, background-color 0.2s;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .withdraw-btn:active {
-      transform: scale(0.97);
-      background-color: #1d4ed8;
+    .balance-arrow-btn:active {
+      transform: scale(0.94);
+      background: #1d4ed8;
     }
 
     .refresh-btn {
       background-color: #eff6ff;
       border: 1px solid #dbeafe;
       color: #1d4ed8;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -579,8 +630,20 @@
 
     .section-title {
       font-size: 16px;
-      font-weight: 600;
-      color: #1e293b;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 17px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #2563eb, #10b981);
     }
 
     /* Scrollable Plans Area Only */
@@ -618,6 +681,430 @@
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
       margin-bottom: 14px;
+    }
+
+    /* ================= ATTRACTIVE POPULAR PLAN & MY PACKAGE CARD ================= */
+    .popular-plan-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-radius: 18px;
+      padding: 16px 16px 15px 16px;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .popular-plan-card:active {
+      transform: scale(0.99);
+    }
+
+    .popular-plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .popular-pkg-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .popular-pkg-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+    }
+
+    .popular-pkg-amount {
+      font-size: 25px;
+      font-weight: 800;
+      color: #1d4ed8;
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+
+    .pkg-start-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 7px;
+      width: fit-content;
+      white-space: nowrap;
+    }
+
+    .pkg-start-date svg {
+      width: 12px;
+      height: 12px;
+      color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .pkg-start-date strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .popular-badges-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .popular-return-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .popular-return-tag strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .popular-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Daily Earning & Amount Same Size in One Single Row with Shine Effect */
+    .daily-inline-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+      border: 1px solid #86efac;
+      padding: 9px 11px;
+      border-radius: 11px;
+      white-space: nowrap;
+      min-width: 0;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.14);
+    }
+
+    .daily-inline-pill::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -80%;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.78) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-24deg);
+      animation: buyBtnShine 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .daily-inline-pill span {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .daily-inline-pill strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #15803d;
+    }
+
+    /* My Package Days / Status Right Pill */
+    .my-pkg-days-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .my-pkg-days-pill.pending {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .my-pkg-days-pill.completed {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: #93c5fd;
+    }
+
+    .my-pkg-days-pill.failed {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    /* ================= MY PACKAGE SHINING GREEN PROGRESS BAR ================= */
+    .pkg-progress-wrap {
+      margin-top: 12px;
+    }
+
+    .pkg-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .pkg-progress-meta strong {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .pkg-progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pkg-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 55%, #4ade80 100%);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
+      transition: width 0.5s ease;
+    }
+
+    .pkg-progress-fill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-24deg);
+      animation: buyBtnShine 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* ================= MY PACKAGE WITHDRAW BUTTON ================= */
+    .pkg-withdraw-row {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .pkg-withdraw-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .pkg-withdraw-btn.ready {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.28);
+    }
+
+    .pkg-withdraw-btn.ready:active {
+      transform: scale(0.98);
+      background: #15803d;
+    }
+
+    .pkg-withdraw-btn.locked {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .pkg-withdraw-btn.locked:active {
+      background: #e2e8f0;
+    }
+
+    .pkg-withdraw-btn.pending-wd {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .pkg-withdraw-btn.done-wd {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    /* Locked / Editable Withdraw Amount Input */
+    .locked-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .locked-input-wrap input[readonly] {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      font-weight: 700;
+      font-size: 16px !important;
+      padding-right: 40px !important;
+      border: 1.5px solid #cbd5e1 !important;
+      cursor: not-allowed;
+    }
+
+    .locked-input-wrap input:not([readonly]) {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      font-weight: 700;
+      font-size: 16px !important;
+      border: 1.5px solid #cbd5e1 !important;
+      cursor: text;
+    }
+
+    .locked-input-wrap input:not([readonly]):focus {
+      border-color: #2563eb !important;
+    }
+
+    .locked-input-icon {
+      position: absolute;
+      right: 12px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    /* ================= REFERRAL EARNING WALLET CARD ================= */
+    .ref-wallet-card {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .ref-wallet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 12px;
+    }
+
+    .ref-wallet-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .ref-wallet-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.2px;
+    }
+
+    .ref-wallet-amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .ref-wallet-withdraw-btn {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .ref-wallet-withdraw-btn:active {
+      transform: scale(0.96);
+      background: #eff6ff;
+    }
+
+    .ref-wallet-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .ref-wallet-meta strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .calc-summary-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .plan-header {
@@ -674,20 +1161,54 @@
       color: #15803d;
     }
 
+    /* Shiny / Glossy Animated Buy Button */
     .buy-btn {
-      background-color: #2563eb;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #3b82f6 100%);
       color: #ffffff;
       border: none;
-      padding: 10px 24px;
-      border-radius: 10px;
+      padding: 10px 20px;
+      border-radius: 11px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.2px;
       cursor: pointer;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.34);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .buy-btn::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -80%;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.62) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-24deg);
+      animation: buyBtnShine 2.3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes buyBtnShine {
+      0% {
+        left: -80%;
+      }
+      45%, 100% {
+        left: 145%;
+      }
     }
 
     .buy-btn:active {
-      background-color: #1e40af;
+      transform: scale(0.96);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
     }
 
     /* Admin Panel Top Navigation Tabs */
@@ -768,7 +1289,7 @@
       justify-content: space-between;
       font-size: 12.5px;
       color: #475569;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-bottom: 10px;
       border-bottom: 1px dashed #cbd5e1;
       gap: 8px;
@@ -777,6 +1298,62 @@
 
     .admin-plan-meta strong {
       color: #0f172a;
+    }
+
+    /* Admin Plan Position Adjust Controls (Top / Up / Down / Bottom) */
+    .admin-order-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .admin-order-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .admin-order-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .admin-order-btn {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .admin-order-btn:active {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .admin-order-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      background: #f1f5f9;
     }
 
     .admin-req-details {
@@ -1048,7 +1625,7 @@
       font-size: 13px;
       color: #64748b;
       margin-top: 6px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .detail-list-row {
@@ -1080,6 +1657,14 @@
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
       margin-bottom: 14px;
+    }
+
+    .card-desc-text {
+      display: block;
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+      text-wrap: pretty;
     }
 
     .card-top-row {
@@ -1357,70 +1942,168 @@
       flex-shrink: 0;
     }
 
-    /* Payment QR Page Styling */
+    /* ================= PROFESSIONAL PAYMENT QR PAGE STYLING ================= */
+    #paymentPage .sub-page-body {
+      padding: 14px 16px calc(26px + env(safe-area-inset-bottom)) 16px;
+    }
+
     .qr-card {
       text-align: center;
+      padding: 18px 16px;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .qr-amount-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+
+    .qr-amount-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      margin-bottom: 2px;
     }
 
     .qr-pay-amount {
-      font-size: 26px;
-      font-weight: 700;
-      color: #2563eb;
-      margin: 4px 0 6px 0;
-    }
-
-    .qr-merchant-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: #0f172a;
-      margin-bottom: 12px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #1d4ed8;
+      line-height: 1.1;
+      letter-spacing: -0.3px;
     }
 
     .qr-frame {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      width: 214px;
+      height: 214px;
+      max-width: 100%;
+      padding: 10px;
       background: #ffffff;
-      border: 2px solid #dbeafe;
+      border: 1.5px solid #cbd5e1;
       border-radius: 16px;
-      margin-bottom: 12px;
-      min-width: 220px;
-      min-height: 220px;
+      margin: 0 auto 12px auto;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
     .qr-frame img {
-      width: 200px;
-      height: 200px;
-      display: block;
+      width: 192px;
+      height: 192px;
+      max-width: 100%;
+      max-height: 100%;
+      display: none;
       object-fit: contain;
     }
 
+    .qr-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #64748b;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 0 10px;
+      text-align: center;
+    }
+
+    .qr-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid #dbeafe;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: rotate 0.75s linear infinite;
+    }
+
+    .upi-apps-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .upi-app-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 4px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
     .upi-copy-bar {
-      background: #eff6ff;
-      border: 1px dashed #2563eb;
-      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
       padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 10px;
+      margin-top: 2px;
     }
 
-    .upi-copy-bar span {
-      font-size: 13px;
+    .upi-copy-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .upi-copy-info small {
+      font-size: 10.5px;
       font-weight: 600;
-      color: #1d4ed8;
-      word-break: break-all;
+      color: #64748b;
+      margin-bottom: 1px;
+    }
+
+    .upi-copy-info span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      overflow-wrap: anywhere;
       text-align: left;
     }
 
     .qr-helper-note {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #64748b;
-      margin-top: 10px;
-      line-height: 1.45;
+      margin-top: 12px;
+      line-height: 1.5;
+      text-align: center;
+      text-wrap: balance;
+      padding: 0 6px;
+    }
+
+    .utr-form-card {
+      padding: 16px;
+      border-radius: 18px;
+      margin-bottom: 6px;
+    }
+
+    .utr-form-card .form-group {
+      margin-bottom: 12px;
     }
 
     /* Professional Custom Popup Modal */
@@ -1509,15 +2192,29 @@
       font-size: 17px;
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      text-wrap: balance;
     }
 
     .custom-popup-message {
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: #475569;
       margin-bottom: 18px;
       white-space: pre-line;
+      text-wrap: balance;
+      word-break: break-word;
+    }
+
+    /* Clean Professional Alignment for Multi-Line / Longer Popup Messages */
+    .custom-popup-message.multiline-align {
+      text-align: left;
+      text-wrap: pretty;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #334155;
     }
 
     .popup-actions {
@@ -1587,7 +2284,7 @@
       animation: rotate 0.7s linear infinite;
     }
 
-    /* Stable Bottom Navigation Bar (Always Visible on All Screens) */
+    /* Stable Bottom Navigation Bar (System Theme - Light/Dark, No Blue Theme) */
     .bottom-nav {
       width: 100%;
       background-color: #ffffff;
@@ -1620,14 +2317,31 @@
     }
 
     .nav-item.active {
-      color: #2563eb;
-      font-weight: 600;
+      color: #0f172a;
+      font-weight: 700;
     }
 
     .nav-item svg {
       width: 20px;
       height: 20px;
       flex-shrink: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .bottom-nav {
+        background-color: #121212;
+        border-top: 1px solid #27272a;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+      }
+
+      .nav-item {
+        color: #a1a1aa;
+      }
+
+      .nav-item.active {
+        color: #ffffff;
+        font-weight: 700;
+      }
     }
   </style>
 </head>
@@ -1640,20 +2354,6 @@
 
       <!-- Step 1: Mobile Number Login Screen -->
       <form class="auth-step active" id="authMobileStep" onsubmit="handleMobileContinue(event)">
-        <div class="auth-top-bar">
-          <h2>EarnFlow</h2>
-          <div class="auth-top-brand">
-            <button type="button" class="auth-install-chip" id="authInstallBtn" onclick="triggerInstallApp()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Install App
-            </button>
-          </div>
-        </div>
-
         <div class="auth-scroll-body">
           <!-- Professional Brand Logo Block -->
           <div class="brand-hero">
@@ -1682,7 +2382,7 @@
 
           <div class="auth-heading-block">
             <h1>Welcome Back</h1>
-            <p>Enter your 10-digit mobile number to login or create a new account.</p>
+            <p>Enter your 10-digit mobile number to sign in or register.</p>
           </div>
 
           <div class="form-group">
@@ -1694,36 +2394,26 @@
                 id="loginMobileInput"
                 inputmode="numeric"
                 maxlength="10"
-                placeholder="Enter 10-digit mobile number"
+                placeholder="10-digit mobile number"
                 autocomplete="tel"
                 required
               >
             </div>
           </div>
+        </div>
 
-          <!-- Login Button Placed Right Below Input For Instant Visibility -->
-          <div class="auth-action-inline">
-            <button type="submit" class="primary-full-btn">Login</button>
-          </div>
+        <!-- Continue Button Fixed at Bottom of Login Page -->
+        <div class="auth-bottom-footer">
+          <button type="submit" class="primary-full-btn">Continue</button>
         </div>
       </form>
 
       <!-- Step 2A: Password Screen (For Already Registered Mobile Number) -->
       <form class="auth-step" id="authPasswordStep" onsubmit="handlePasswordLogin(event)">
-        <div class="auth-top-bar">
-          <button type="button" class="back-btn" onclick="goBackToMobileStep()" aria-label="Back">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-          </button>
-          <h2>Enter Password</h2>
-        </div>
-
         <div class="auth-scroll-body">
           <div class="auth-heading-block">
             <h1>Account Found</h1>
-            <p>Please enter your password to login to your EarnFlow account.</p>
+            <p>Enter your password to access your EarnFlow account.</p>
           </div>
 
           <div class="auth-phone-pill">
@@ -1754,30 +2444,20 @@
               <button type="button" class="forgot-pass-link" onclick="handleForgotPassword()">Forgot Password?</button>
             </div>
           </div>
+        </div>
 
-          <!-- Login Button Right Below Password Field -->
-          <div class="auth-action-inline">
-            <button type="submit" class="primary-full-btn">Login</button>
-          </div>
+        <!-- Sign In Button Fixed at Bottom of Password Page -->
+        <div class="auth-bottom-footer">
+          <button type="submit" class="primary-full-btn">Sign In</button>
         </div>
       </form>
 
       <!-- Step 2B: Registration Screen (For New / Unregistered Mobile Number) -->
       <form class="auth-step" id="authRegisterStep" onsubmit="handleRegisterSubmit(event)">
-        <div class="auth-top-bar">
-          <button type="button" class="back-btn" onclick="goBackToMobileStep()" aria-label="Back">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-          </button>
-          <h2>Registration</h2>
-        </div>
-
         <div class="auth-scroll-body">
           <div class="auth-heading-block">
-            <h1>Create Account</h1>
-            <p>This mobile number is not registered yet. Complete your details below.</p>
+            <h1>New Account</h1>
+            <p>Fill in your details below to register with EarnFlow.</p>
           </div>
 
           <div class="auth-phone-pill">
@@ -1787,23 +2467,18 @@
 
           <div class="form-group">
             <label for="regFullName">Full Name</label>
-            <input type="text" id="regFullName" placeholder="Enter your full name" autocomplete="name" required>
+            <input type="text" id="regFullName" placeholder="Your full name" autocomplete="name" required>
           </div>
 
           <div class="form-group">
             <label for="regEmail">Email Address</label>
-            <input type="email" id="regEmail" placeholder="Enter your email address" autocomplete="email" required>
-          </div>
-
-          <div class="form-group">
-            <label for="regReferralCode">Referral Code (Optional)</label>
-            <input type="text" id="regReferralCode" placeholder="Enter referral code (if any)" style="text-transform: uppercase;">
+            <input type="email" id="regEmail" placeholder="name@example.com" autocomplete="email" required>
           </div>
 
           <div class="form-group">
             <label for="regPassword">Create Password</label>
             <div class="password-input-wrap">
-              <input type="password" id="regPassword" inputmode="numeric" placeholder="Create a password (min 4 characters)" autocomplete="new-password" required minlength="4">
+              <input type="password" id="regPassword" inputmode="numeric" placeholder="Minimum 4 characters" autocomplete="new-password" required minlength="4">
               <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('regPassword')" aria-label="Toggle Password">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -1816,7 +2491,7 @@
           <div class="form-group">
             <label for="regConfirmPassword">Confirm Password</label>
             <div class="password-input-wrap">
-              <input type="password" id="regConfirmPassword" inputmode="numeric" placeholder="Re-enter your password" autocomplete="new-password" required minlength="4">
+              <input type="password" id="regConfirmPassword" inputmode="numeric" placeholder="Re-enter password" autocomplete="new-password" required minlength="4">
               <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('regConfirmPassword')" aria-label="Toggle Confirm Password">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -1826,10 +2501,15 @@
             </div>
           </div>
 
-          <!-- Register Button Placed Right Below Form -->
-          <div class="auth-action-inline">
-            <button type="submit" class="primary-full-btn">Register & Login</button>
+          <div class="form-group">
+            <label for="regReferralCode">Referral Code (Optional)</label>
+            <input type="text" id="regReferralCode" placeholder="Referral code" style="text-transform: uppercase;">
           </div>
+        </div>
+
+        <!-- Register Button Fixed at Bottom of Registration Page -->
+        <div class="auth-bottom-footer">
+          <button type="submit" class="primary-full-btn">Register & Continue</button>
         </div>
       </form>
     </div>
@@ -1861,24 +2541,22 @@
       <!-- Stable Balance Card Section -->
       <div class="balance-section">
         <div class="balance-card">
-          <div class="balance-info">
+          <div class="balance-info" onclick="handleWithdrawButtonClick()" role="button" tabindex="0" title="Go to My Package">
             <span>Available Balance</span>
             <h1 id="balanceAmount">₹0.00</h1>
           </div>
           <div class="balance-right">
             <button class="refresh-btn" onclick="refreshBalance(this)" title="Refresh Balance">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <polyline points="1 20 1 14 7 14"></polyline>
                 <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
               </svg>
             </button>
-            <button class="withdraw-btn" onclick="handleWithdrawButtonClick()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="19" x2="12" y2="5"></line>
-                <polyline points="5 12 12 5 19 12"></polyline>
+            <button class="balance-arrow-btn" onclick="handleWithdrawButtonClick()" aria-label="Go to My Package" title="Go to My Package">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
-              Withdraw
             </button>
           </div>
         </div>
@@ -1895,7 +2573,7 @@
           </svg>
           <div class="install-banner-text">
             <strong>Install EarnFlow App</strong>
-            <span>Fast access directly from home screen</span>
+            <span>Quick access from your home screen</span>
           </div>
         </div>
         <button type="button" class="install-banner-btn" onclick="triggerInstallApp()">Install</button>
@@ -1908,7 +2586,7 @@
 
       <!-- Scrollable Plans Cards Only -->
       <main class="plans-scroll-area" id="plansList">
-        <div class="empty-state-box" id="emptyPlansState">No plans added yet.</div>
+        <div class="empty-state-box" id="emptyPlansState">No plans available yet.</div>
       </main>
 
       <!-- ================= FULL SCREEN PAGES WITH BACK NAVIGATION ================= -->
@@ -1937,17 +2615,17 @@
           <!-- Admin Login Box -->
           <div id="adminLoginGate">
             <div class="info-card">
-              <h3 style="font-size: 16px; color: #0f172a; margin-bottom: 6px;">Admin Login</h3>
-              <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">Enter Admin User ID and Password to access the Admin Panel.</p>
+              <h3 style="font-size: 16px; color: #0f172a; margin-bottom: 6px;">Admin Sign In</h3>
+              <p class="card-desc-text" style="margin-bottom: 16px;">Enter your Admin ID and password to continue.</p>
               <form id="adminLoginForm" onsubmit="handleAdminLoginSubmit(event)">
                 <div class="form-group">
                   <label for="adminLoginUserId">Admin User ID</label>
-                  <input type="text" id="adminLoginUserId" placeholder="Enter Admin User ID" autocomplete="username" required>
+                  <input type="text" id="adminLoginUserId" placeholder="Admin User ID" autocomplete="username" required>
                 </div>
                 <div class="form-group">
                   <label for="adminLoginPassword">Admin Password</label>
                   <div class="password-input-wrap">
-                    <input type="password" id="adminLoginPassword" inputmode="numeric" placeholder="Enter Admin Password" autocomplete="current-password" required>
+                    <input type="password" id="adminLoginPassword" inputmode="numeric" placeholder="Admin Password" autocomplete="current-password" required>
                     <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('adminLoginPassword')" aria-label="Toggle Password">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -1956,7 +2634,7 @@
                     </button>
                   </div>
                 </div>
-                <button type="submit" class="primary-full-btn">Login to Admin Panel</button>
+                <button type="submit" class="primary-full-btn">Sign In</button>
               </form>
             </div>
           </div>
@@ -1996,15 +2674,15 @@
                 <form id="adminPlanForm" onsubmit="savePlanForm(event)">
                   <div class="form-group">
                     <label for="pkgAmount">Package Amount (₹)</label>
-                    <input type="number" id="pkgAmount" placeholder="Enter investment package amount in rupees" required min="1">
+                    <input type="number" id="pkgAmount" placeholder="e.g. 500" required min="1">
                   </div>
                   <div class="form-group">
                     <label for="netAmount">Total Return (₹)</label>
-                    <input type="number" id="netAmount" placeholder="Enter total return amount at maturity" required min="1">
+                    <input type="number" id="netAmount" placeholder="e.g. 750" required min="1">
                   </div>
                   <div class="form-group">
                     <label for="tenureDays">Tenure (Days)</label>
-                    <input type="number" id="tenureDays" placeholder="Enter plan duration in days" required min="1">
+                    <input type="number" id="tenureDays" placeholder="e.g. 15" required min="1">
                   </div>
                   <button type="submit" class="primary-full-btn" id="adminPlanSubmitBtn">+ Add Plan</button>
                   <button type="button" class="secondary-full-btn" id="cancelPlanEditBtn" onclick="cancelPlanEdit()" style="display: none;">Cancel Edit</button>
@@ -2029,28 +2707,28 @@
                 <form id="adminSettingsForm" onsubmit="saveAdminSettings(event)">
                   <div class="form-group">
                     <label for="settingAdminUpi">Admin UPI ID</label>
-                    <input type="text" id="settingAdminUpi" placeholder="Enter Admin UPI ID (e.g. name@upi)" required>
+                    <input type="text" id="settingAdminUpi" placeholder="e.g. name@upi" required>
                   </div>
                   <div class="form-group">
                     <label for="settingMinWithdraw">Minimum Withdrawal (₹)</label>
-                    <input type="number" id="settingMinWithdraw" placeholder="Enter minimum withdrawal amount" required min="1" step="any">
+                    <input type="number" id="settingMinWithdraw" placeholder="Min. amount" required min="1" step="any">
                   </div>
                   <div class="form-group">
                     <label for="settingMaxWithdraw">Maximum Withdrawal (₹)</label>
-                    <input type="number" id="settingMaxWithdraw" placeholder="Enter maximum withdrawal amount" required min="1" step="any">
+                    <input type="number" id="settingMaxWithdraw" placeholder="Max. amount" required min="1" step="any">
                   </div>
                   <div class="form-group">
                     <label for="settingWithdrawCharge">Withdrawal Charge (%)</label>
-                    <input type="number" id="settingWithdrawCharge" placeholder="Enter withdrawal charge percentage" required min="0" max="100" step="any">
+                    <input type="number" id="settingWithdrawCharge" placeholder="Charge %" required min="0" max="100" step="any">
                   </div>
                   <div class="form-group">
                     <label for="settingAdminUserId">Admin User ID</label>
-                    <input type="text" id="settingAdminUserId" placeholder="Enter Admin User ID" required>
+                    <input type="text" id="settingAdminUserId" placeholder="Admin User ID" required>
                   </div>
                   <div class="form-group">
                     <label for="settingAdminPassword">Admin Password</label>
                     <div class="password-input-wrap">
-                      <input type="password" id="settingAdminPassword" inputmode="numeric" placeholder="Enter Admin Password (min 4 characters)" required minlength="4">
+                      <input type="password" id="settingAdminPassword" inputmode="numeric" placeholder="Min. 4 characters" required minlength="4">
                       <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('settingAdminPassword')" aria-label="Toggle Password">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -2106,25 +2784,25 @@
             <form id="bankFormMode" onsubmit="saveBankDetails(event)">
               <div class="form-group">
                 <label for="bankName">Bank Name</label>
-                <input type="text" id="bankName" placeholder="Enter your bank name" required>
+                <input type="text" id="bankName" placeholder="Bank name" required>
               </div>
               <div class="form-group">
                 <label for="accountNumber">Account Number</label>
-                <input type="text" id="accountNumber" placeholder="Enter your bank account number" required>
+                <input type="text" id="accountNumber" placeholder="Account number" required>
               </div>
               <div class="form-group">
                 <label for="confirmAccountNumber">Confirm Account Number</label>
-                <input type="text" id="confirmAccountNumber" placeholder="Re-enter your bank account number to confirm" required>
+                <input type="text" id="confirmAccountNumber" placeholder="Re-enter account number" required>
               </div>
               <div class="form-group">
                 <label for="ifscCode">IFSC Code</label>
-                <input type="text" id="ifscCode" placeholder="Enter 11-character bank IFSC code" required>
+                <input type="text" id="ifscCode" placeholder="11-character IFSC code" required>
               </div>
               <div class="form-group">
                 <label for="upiId">UPI ID</label>
-                <input type="text" id="upiId" placeholder="Enter your UPI ID for instant transfers" required>
+                <input type="text" id="upiId" placeholder="e.g. name@upi" required>
               </div>
-              <button type="submit" class="primary-full-btn" id="submitBankBtn">Submit</button>
+              <button type="submit" class="primary-full-btn" id="submitBankBtn">Save Details</button>
               <button type="button" class="secondary-full-btn" id="cancelBankEditBtn" onclick="cancelBankEdit()" style="display: none;">Cancel</button>
             </form>
           </div>
@@ -2151,8 +2829,8 @@
           <div class="info-card">
             <form onsubmit="submitSupportQuery(event)">
               <div class="form-group">
-                <label>Describe Your Issue</label>
-                <input type="text" id="supportMsgInput" placeholder="Describe your question or issue in detail" required>
+                <label>How can we help?</label>
+                <input type="text" id="supportMsgInput" placeholder="Briefly describe your issue" required>
               </div>
               <button type="submit" class="primary-full-btn">Send Message</button>
             </form>
@@ -2160,7 +2838,7 @@
         </div>
       </section>
 
-      <!-- 4. Withdraw Full Screen Page -->
+      <!-- 4. Withdraw Full Screen Page (Package & Referral Earning Wallet) -->
       <section class="sub-page" id="withdrawPage">
         <div class="sub-page-header">
           <button class="back-btn" onclick="handleBackClick()" aria-label="Back">
@@ -2169,22 +2847,41 @@
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </button>
-          <h2>Withdraw Funds</h2>
+          <h2 id="withdrawPageTitle">Withdraw Funds</h2>
         </div>
         <div class="sub-page-body">
           <div class="info-card">
-            <div class="info-row"><span>Available Balance</span><strong id="withdrawAvailableBalance">₹0.00</strong></div>
+            <div class="info-row"><span id="withdrawBalanceLabel">Available Balance</span><strong id="withdrawAvailableBalance">₹0.00</strong></div>
+            <div class="info-row"><span id="withdrawSourceLabel">Selected Package</span><strong id="withdrawPackageDisplay">-</strong></div>
             <div class="info-row"><span>Withdrawal Limit</span><strong id="withdrawLimitDisplay">₹100 - ₹50,000</strong></div>
           </div>
 
           <div class="info-card">
             <form onsubmit="submitWithdraw(event)">
               <div class="form-group">
-                <label for="withdrawAmount">Enter Amount (₹)</label>
-                <input type="number" id="withdrawAmount" placeholder="Enter amount to withdraw from available balance" required min="1" step="any" oninput="updateWithdrawCalculation()">
+                <label for="withdrawAmount" id="withdrawAmountLabel">Total Return Amount (Locked)</label>
+                <div class="locked-input-wrap">
+                  <input
+                    type="number"
+                    id="withdrawAmount"
+                    placeholder="Enter withdrawal amount"
+                    min="1"
+                    step="any"
+                    oninput="updateWithdrawCalculation()"
+                    readonly
+                    required
+                    tabindex="-1"
+                  >
+                  <span class="locked-input-icon" id="withdrawAmountLockIcon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </span>
+                </div>
               </div>
 
-              <!-- Hidden until Amount is entered -->
+              <!-- Auto-shown Withdrawal Summary with Charge & Bank Details -->
               <div class="withdraw-details-reveal" id="withdrawDetailsSection">
                 <div class="bank-summary-box">
                   <div class="info-row"><span>Account Number</span><strong id="wdAccountNumber">-</strong></div>
@@ -2192,18 +2889,23 @@
                 </div>
 
                 <div class="calc-box">
+                  <div class="calc-summary-title">Withdrawal Summary</div>
                   <div class="calc-row">
-                    <span id="wdChargeLabel">Withdrawal Charges (10%)</span>
+                    <span>Withdrawal Amount</span>
+                    <strong id="wdGrossDisplay" style="color: #0f172a;">₹0.00</strong>
+                  </div>
+                  <div class="calc-row">
+                    <span id="wdChargeLabel">Withdrawal Charge (10%)</span>
                     <strong id="wdChargeDisplay" style="color: #dc2626;">-₹0.00</strong>
                   </div>
                   <div class="calc-row highlight">
-                    <span>Receive in Bank</span>
+                    <span>Net Receivable</span>
                     <strong id="wdNetReceiveDisplay">₹0.00</strong>
                   </div>
                 </div>
               </div>
 
-              <button type="submit" class="primary-full-btn">Submit Withdrawal Request</button>
+              <button type="submit" class="primary-full-btn">Submit Withdrawal</button>
             </form>
           </div>
         </div>
@@ -2237,8 +2939,25 @@
           <h2>Referral</h2>
         </div>
         <div class="sub-page-body">
+          <!-- Referral Earning Wallet Card with Withdraw Button -->
+          <div class="ref-wallet-card">
+            <div class="ref-wallet-top">
+              <div class="ref-wallet-info">
+                <span class="ref-wallet-label">Referral Earning Wallet</span>
+                <h1 class="ref-wallet-amount" id="referralEarningsText">₹0.00</h1>
+              </div>
+              <button type="button" class="ref-wallet-withdraw-btn" onclick="handleReferralWithdrawClick()">
+                Withdraw
+              </button>
+            </div>
+            <div class="ref-wallet-meta">
+              <span>Total Referrals: <strong id="totalReferralsText">0 Users</strong></span>
+              <span>Charge: <strong id="refWithdrawChargeHint">10%</strong></span>
+            </div>
+          </div>
+
           <div class="info-card">
-            <span style="font-size: 13px; color: #64748b;">Share your referral code or link and earn ₹100 on every activation.</span>
+            <span class="card-desc-text">Invite friends and earn ₹100 on every package activation.</span>
             <div class="referral-box">
               <strong id="referralCodeText">USER100</strong>
               <button class="copy-btn" onclick="copyReferralCode()">Copy Code</button>
@@ -2247,10 +2966,6 @@
               <span class="referral-link-text" id="referralLinkText">-</span>
               <button class="copy-btn" onclick="copyReferralLink()">Copy Link</button>
             </div>
-          </div>
-          <div class="info-card">
-            <div class="info-row"><span>Total Referrals</span><strong id="totalReferralsText">0 Users</strong></div>
-            <div class="info-row"><span>Referral Earnings</span><strong id="referralEarningsText">₹0.00</strong></div>
           </div>
         </div>
       </section>
@@ -2283,7 +2998,7 @@
         <div class="sub-page-body full-bleed-detail" id="transactionDetailBody"></div>
       </section>
 
-      <!-- 9. Package Payment QR & UTR Submit Full Screen Page -->
+      <!-- 9. Package Payment QR & UTR Submit Full Screen Page (Fresh Full Screen - Bottom Nav Hidden) -->
       <section class="sub-page" id="paymentPage">
         <div class="sub-page-header">
           <button class="back-btn" onclick="handleBackClick()" aria-label="Back">
@@ -2292,31 +3007,46 @@
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </button>
-          <h2>Pay & Buy Package</h2>
+          <h2>Pay & Activate</h2>
         </div>
         <div class="sub-page-body">
-          <!-- QR Code Card -->
+          <!-- Professional QR Code Card (Only Amount Above QR, Transparent Without Border, Loading Spinner Before QR) -->
           <div class="info-card qr-card">
-            <span style="font-size: 12px; color: #64748b;">Scan QR Code to Pay</span>
-            <div class="qr-pay-amount" id="payQrAmount">₹500</div>
-            <div class="qr-merchant-name">Ranjan Kumar (UPI Payment)</div>
+            <div class="qr-amount-chip">
+              <span class="qr-amount-label">Payable Amount</span>
+              <div class="qr-pay-amount" id="payQrAmount">₹500</div>
+            </div>
 
             <div class="qr-frame">
+              <div class="qr-loader" id="payQrLoader">
+                <div class="qr-spinner"></div>
+                <span>Generating QR...</span>
+              </div>
               <img id="payQrImage" src="" alt="UPI QR Code">
             </div>
 
+            <div class="upi-apps-strip">
+              <span class="upi-app-pill">PhonePe</span>
+              <span class="upi-app-pill">Google Pay</span>
+              <span class="upi-app-pill">Paytm</span>
+              <span class="upi-app-pill">BHIM UPI</span>
+            </div>
+
             <div class="upi-copy-bar">
-              <span id="payUpiIdText">paytm.s2sqzza@pty</span>
+              <div class="upi-copy-info">
+                <small>UPI ID</small>
+                <span id="payUpiIdText">paytm.s2sqzza@pty</span>
+              </div>
               <button type="button" class="copy-btn" onclick="copyPaymentUpi()">Copy UPI</button>
             </div>
 
             <p class="qr-helper-note">
-              Paytm, PhonePe, Google Pay ya kisi bhi UPI app se payment karein aur niche 12-digit UTR number submit karein.
+              Scan the QR code using any UPI app, then submit the 12-digit UTR number below.
             </p>
           </div>
 
           <!-- UTR Submit Form Card -->
-          <div class="info-card">
+          <div class="info-card utr-form-card">
             <form onsubmit="submitPaymentUtr(event)">
               <div class="form-group">
                 <label for="utrNumberInput">UTR / Reference Number (12 Digits)</label>
@@ -2325,19 +3055,19 @@
                   id="utrNumberInput"
                   inputmode="numeric"
                   maxlength="12"
-                  placeholder="Enter 12-digit UTR number"
+                  placeholder="Enter 12-digit UTR"
                   required
                 >
               </div>
-              <button type="submit" class="primary-full-btn">Submit UTR & Buy</button>
+              <button type="submit" class="primary-full-btn">Submit UTR & Activate</button>
             </form>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- Stable Bottom Navigation Bar (Always Visible) -->
-    <nav class="bottom-nav">
+    <!-- Stable Bottom Navigation Bar (Auto-Hides on QR Payment Page) -->
+    <nav class="bottom-nav" id="bottomNav">
       <button class="nav-item active" id="navHome" onclick="goHome()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -2416,14 +3146,96 @@
   </nav>
 
   <script>
+    /* ================= DISABLE ZOOM IN / ZOOM OUT PROTECTION ================= */
+    (function disableAppZoom() {
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          e.preventDefault();
+        }, { passive: false });
+      });
+
+      document.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey) {
+          const key = e.key;
+          if (key === '+' || key === '-' || key === '=' || key === '_' || key === '0') {
+            e.preventDefault();
+          }
+        }
+      });
+    })();
+
+    /* ================= DISABLE TEXT COPY & SELECTION PROTECTION ================= */
+    (function enableAntiCopyProtection() {
+      function isEditableInput(el) {
+        if (!el) return false;
+        const tag = el.tagName ? el.tagName.toUpperCase() : '';
+        return (tag === 'INPUT' || tag === 'TEXTAREA') && !el.readOnly && !el.disabled;
+      }
+
+      document.addEventListener('copy', function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener('cut', function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener('dragstart', function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener('selectstart', function (e) {
+        if (!isEditableInput(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        const key = (e.key || '').toLowerCase();
+        if (e.ctrlKey || e.metaKey) {
+          if (key === 'c' || key === 'x') {
+            e.preventDefault();
+          } else if (key === 'a' && !isEditableInput(e.target)) {
+            e.preventDefault();
+          }
+        }
+      });
+    })();
+
     // ================= GOOGLE APPS SCRIPT BACKEND URL =================
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxx8N_kNkgRDQXWUfLxQmaZbT4gMKTbd-dUyb86ImKYlw7twKqFLuXIm49Umas4yjsU/exec';
     const SESSION_STORAGE_KEY = 'earnflow_user_session_v1';
+    const PKG_WITHDRAW_MAP_KEY = 'earnflow_pkg_withdraw_map_v1';
+    const PLAN_ORDER_STORAGE_KEY = 'earnflow_plan_order_v1';
 
     let ignorePopstate = false;
     let savedBankDetails = null;
     let popupOnCloseCallback = null;
     let pendingActivationPlan = null;
+    let selectedWithdrawPackage = null;
+    let withdrawMode = 'package'; // 'package' | 'referral'
     let plansData = [];
     let myPackagesData = [];
     let transactionsData = [];
@@ -2431,6 +3243,7 @@
     let adminPendingWithdrawals = [];
     let editingPlanId = null;
     let walletBalance = 0;
+    let referralWalletBalance = 0;
     let activeAuthMobile = '';
     let isAuthenticated = false;
     let isAdminAuthenticated = false;
@@ -2449,6 +3262,108 @@
 
     const PAYMENT_MERCHANT_NAME = 'Ranjan Kumar';
 
+    /* ================= PLAN ORDER HELPER (TOP / MIDDLE / BOTTOM) ================= */
+    function loadSavedPlanOrder() {
+      try {
+        const raw = localStorage.getItem(PLAN_ORDER_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.map(String) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePlanOrder(list) {
+      try {
+        const ids = Array.isArray(list) ? list.map(p => String(p.id)) : [];
+        localStorage.setItem(PLAN_ORDER_STORAGE_KEY, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    function applySavedPlanOrder(list) {
+      if (!Array.isArray(list) || !list.length) return [];
+      const savedIds = loadSavedPlanOrder();
+      if (!savedIds.length) return list.slice();
+
+      const mapById = new Map();
+      list.forEach(p => mapById.set(String(p.id), p));
+
+      const ordered = [];
+      savedIds.forEach(id => {
+        if (mapById.has(id)) {
+          ordered.push(mapById.get(id));
+          mapById.delete(id);
+        }
+      });
+
+      mapById.forEach(p => ordered.push(p));
+      return ordered;
+    }
+
+    /* ================= PACKAGE WITHDRAWAL TRACKER HELPER ================= */
+    function getPackageUniqueKey(item, index) {
+      if (!item) return String(index);
+      if (item.id) return String(item.id);
+      if (item.txId) return String(item.txId);
+      if (item.utr) return String(item.utr);
+      return `${item.pkg}_${item.total}_${item.tenure}_${index}`;
+    }
+
+    function loadPkgWithdrawMap() {
+      try {
+        if (!currentUser || !currentUser.mobile) return {};
+        const raw = localStorage.getItem(`${PKG_WITHDRAW_MAP_KEY}_${currentUser.mobile}`);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePkgWithdrawEntry(pkgKey, txId) {
+      try {
+        if (!currentUser || !currentUser.mobile || !pkgKey) return;
+        const map = loadPkgWithdrawMap();
+        map[pkgKey] = txId;
+        localStorage.setItem(`${PKG_WITHDRAW_MAP_KEY}_${currentUser.mobile}`, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getPackageWithdrawState(item, index) {
+      if (item.withdrawn === true || String(item.status || '').trim().toLowerCase() === 'withdrawn') {
+        return 'done';
+      }
+
+      const pkgKey = getPackageUniqueKey(item, index);
+      const map = loadPkgWithdrawMap();
+      const linkedTxId = map[pkgKey] || item.withdrawTxId || '';
+
+      let matchedTx = null;
+      if (Array.isArray(transactionsData)) {
+        if (linkedTxId) {
+          matchedTx = transactionsData.find(tx => String(tx.id) === String(linkedTxId));
+        }
+        if (!matchedTx) {
+          matchedTx = transactionsData.find(tx =>
+            tx.type === 'Withdrawal' &&
+            tx.packageId &&
+            String(tx.packageId) === String(pkgKey)
+          );
+        }
+      }
+
+      if (matchedTx) {
+        if (isTxFailed(matchedTx.status)) return 'none';
+        if (isTxSuccessful(matchedTx.status)) return 'done';
+        return 'pending';
+      }
+
+      if (linkedTxId) {
+        return 'pending';
+      }
+
+      return 'none';
+    }
+
     /* ================= PWA ICON, MANIFEST & INSTALL SYSTEM ================= */
     function isAppInstalledStandalone() {
       return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -2462,7 +3377,6 @@
         const ctx = canvas.getContext('2d');
         const scale = size / 64;
 
-        // Rounded blue gradient background
         const grad = ctx.createLinearGradient(0, 0, size, size);
         grad.addColorStop(0, '#2563eb');
         grad.addColorStop(1, '#1e40af');
@@ -2478,13 +3392,11 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Soft highlight circle
         ctx.beginPath();
         ctx.arc(48 * scale, 16 * scale, 10 * scale, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255,255,255,0.12)';
         ctx.fill();
 
-        // Gold upward growth arrow
         const goldGrad = ctx.createLinearGradient(18 * scale, 14 * scale, 50 * scale, 50 * scale);
         goldGrad.addColorStop(0, '#fde047');
         goldGrad.addColorStop(1, '#f59e0b');
@@ -2506,7 +3418,6 @@
         ctx.lineTo(48 * scale, 34 * scale);
         ctx.stroke();
 
-        // Crisp White Rupee Symbol
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 3 * scale;
         ctx.beginPath();
@@ -2548,14 +3459,17 @@
       }
 
       const startUrl = window.location.href.split('#')[0];
+      const isSystemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const systemThemeColor = isSystemDark ? '#121212' : '#ffffff';
+
       const manifestData = {
         name: 'EarnFlow - Daily Earning App',
         short_name: 'EarnFlow',
         description: 'Smart Daily Earning & Package Management App',
         start_url: startUrl,
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#2563eb',
+        background_color: systemThemeColor,
+        theme_color: systemThemeColor,
         orientation: 'portrait',
         icons: [
           { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
@@ -2572,7 +3486,6 @@
         document.head.appendChild(manifestLink);
       } catch (e) {}
 
-      // Register service worker if sw.js is hosted alongside this HTML file
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
@@ -2609,8 +3522,8 @@
       deferredInstallPrompt = null;
       updateInstallButtonsVisibility();
       showPopup({
-        title: 'EarnFlow Installed',
-        message: 'EarnFlow app has been installed on your device home screen.',
+        title: 'App Installed',
+        message: 'EarnFlow has been added to your home screen.',
         type: 'success',
         primaryText: 'OK'
       });
@@ -2639,11 +3552,11 @@
 
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
       const instructions = isIOS
-        ? '1. Safari me niche Share button par tap karein.\n2. "Add to Home Screen" par tap karke Add kar dein.'
-        : '1. Browser ke upar right side 3-dot menu (⋮) par tap karein.\n2. "Install app" ya "Add to Home screen" par tap karke Install kar dein.';
+        ? '1. Tap the Share icon in Safari.\n2. Select "Add to Home Screen" and tap Add.'
+        : '1. Tap the browser menu (⋮) at the top right.\n2. Select "Install App" or "Add to Home Screen".';
 
       showPopup({
-        title: 'Install EarnFlow App',
+        title: 'Install EarnFlow',
         message: instructions,
         type: 'info',
         primaryText: 'Got It'
@@ -2720,7 +3633,7 @@
         : window.location.href.split('#')[0].split('?')[0];
       const shareTitle = 'EarnFlow - Daily Earning App';
       const shareText = code
-        ? `Join EarnFlow using my referral code ${code} and start earning daily:`
+        ? `Join EarnFlow with my referral code ${code} and start earning daily:`
         : 'Check out EarnFlow - Daily Earning App:';
 
       if (navigator.share) {
@@ -2750,8 +3663,8 @@
       }
 
       showPopup({
-        title: 'Share Link Copied',
-        message: `Your app share link has been copied:\n${shareUrl}`,
+        title: 'Link Copied',
+        message: `Share link copied to clipboard:\n${shareUrl}`,
         type: 'success',
         primaryText: 'OK'
       });
@@ -2770,6 +3683,40 @@
         return `${legacyMatch[1]}-${legacyMatch[2]}-${legacyMatch[3]} | ${timePart}`;
       }
       return str;
+    }
+
+    function formatPackageDateOnly(rawValue) {
+      if (!rawValue) return '';
+      const formatted = formatRealDateTime(rawValue);
+      if (!formatted || formatted === '-') return '';
+      if (formatted.includes('|')) {
+        return formatted.split('|')[0].trim();
+      }
+      const isoMatch = formatted.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+      }
+      const slashMatch = formatted.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (slashMatch) {
+        return `${slashMatch[1].padStart(2, '0')}-${slashMatch[2].padStart(2, '0')}-${slashMatch[3]}`;
+      }
+      return formatted.split(',')[0].trim();
+    }
+
+    function getPackageStartDate(item) {
+      const directDate = item.startDate || item.activatedDate || item.approvedDate || item.approvedAt || item.start_date || item.dateTime || item.date || item.createdAt;
+      let dateStr = formatPackageDateOnly(directDate);
+      if (!dateStr && Array.isArray(transactionsData) && transactionsData.length) {
+        const matchedTx = transactionsData.find(tx =>
+          (item.txId && tx.id === item.txId) ||
+          (item.id && tx.id === item.id) ||
+          (item.utr && tx.utr && String(tx.utr) === String(item.utr))
+        );
+        if (matchedTx && matchedTx.dateTime) {
+          dateStr = formatPackageDateOnly(matchedTx.dateTime);
+        }
+      }
+      return dateStr;
     }
 
     /* ================= API HELPER & LOADER ================= */
@@ -2792,7 +3739,7 @@
         const text = await res.text();
         return JSON.parse(text);
       } catch (err) {
-        return { success: false, message: 'Network error. Please check your internet connection and try again.' };
+        return { success: false, message: 'Connection error. Check your internet and try again.' };
       } finally {
         if (showLoader) setLoading(false);
       }
@@ -2854,7 +3801,12 @@
 
       const chargeLabel = document.getElementById('wdChargeLabel');
       if (chargeLabel) {
-        chargeLabel.textContent = `Withdrawal Charges (${appSettings.withdrawalCharge}%)`;
+        chargeLabel.textContent = `Withdrawal Charge (${appSettings.withdrawalCharge}%)`;
+      }
+
+      const refChargeHint = document.getElementById('refWithdrawChargeHint');
+      if (refChargeHint) {
+        refChargeHint.textContent = `${appSettings.withdrawalCharge}%`;
       }
 
       const upiField = document.getElementById('settingAdminUpi');
@@ -2883,6 +3835,11 @@
       if (res.user) {
         currentUser = res.user;
         walletBalance = Number(res.user.walletBalance || 0);
+        referralWalletBalance = Number(
+          res.user.referralWalletBalance !== undefined
+            ? res.user.referralWalletBalance
+            : (res.user.referralEarnings || 0)
+        );
         savedBankDetails = res.user.bankDetails || null;
 
         document.getElementById('headerUserName').textContent = res.user.name || 'User';
@@ -2895,7 +3852,7 @@
         document.getElementById('referralCodeText').textContent = refCode;
         document.getElementById('referralLinkText').textContent = buildUserReferralLink(refCode);
         document.getElementById('totalReferralsText').textContent = `${Number(res.user.totalReferrals || 0)} Users`;
-        document.getElementById('referralEarningsText').textContent = formatBalanceINR(res.user.referralEarnings || 0);
+        document.getElementById('referralEarningsText').textContent = formatBalanceINR(referralWalletBalance);
 
         if (savedBankDetails) {
           renderSavedBankView();
@@ -2906,13 +3863,18 @@
       }
 
       if (Array.isArray(res.plans)) {
-        plansData = res.plans;
+        plansData = applySavedPlanOrder(res.plans);
       }
       if (Array.isArray(res.myPackages)) {
         myPackagesData = res.myPackages;
       }
       if (Array.isArray(res.transactions)) {
         transactionsData = res.transactions;
+      } else if (res.newTransaction) {
+        const exists = transactionsData.some(tx => String(tx.id) === String(res.newTransaction.id));
+        if (!exists) {
+          transactionsData = [res.newTransaction, ...transactionsData];
+        }
       }
 
       updateWalletDisplay();
@@ -2942,7 +3904,7 @@
       document.getElementById('bankFormMode').reset();
       document.getElementById('editBankBtn').style.display = 'none';
       document.getElementById('cancelBankEditBtn').style.display = 'none';
-      document.getElementById('submitBankBtn').textContent = 'Submit';
+      document.getElementById('submitBankBtn').textContent = 'Save Details';
     }
 
     /* ================= AUTHENTICATION & FORGOT PASSWORD LOGIC ================= */
@@ -2977,18 +3939,18 @@
 
       if (!/^\d{10}$/.test(cleaned)) {
         showPopup({
-          title: 'Invalid Mobile Number',
-          message: 'Please enter a valid 10-digit mobile number.',
+          title: 'Invalid Number',
+          message: 'Enter a valid 10-digit mobile number.',
           type: 'warning',
           primaryText: 'OK'
         });
         return;
       }
 
-      const res = await callApi({ action: 'checkMobile', mobile: cleaned }, true, 'Checking mobile...');
+      const res = await callApi({ action: 'checkMobile', mobile: cleaned }, true, 'Verifying number...');
       if (!res.success) {
         showPopup({
-          title: 'Error',
+          title: 'Verification Failed',
           message: res.message || 'Unable to verify mobile number.',
           type: 'warning',
           primaryText: 'OK'
@@ -3019,8 +3981,8 @@
       if (!activeAuthMobile) return;
 
       showPopup({
-        title: 'Forgot Password?',
-        message: `Send your password to the registered email linked with ${formatDisplayMobile(activeAuthMobile)}?`,
+        title: 'Reset Password',
+        message: `Send your password to the email linked with ${formatDisplayMobile(activeAuthMobile)}?`,
         type: 'info',
         primaryText: 'Send Email',
         secondaryText: 'Cancel',
@@ -3028,12 +3990,12 @@
           const res = await callApi({
             action: 'forgotPassword',
             mobile: activeAuthMobile
-          }, true, 'Sending password...');
+          }, true, 'Sending email...');
 
           if (!res.success) {
             showPopup({
-              title: 'Failed',
-              message: res.message || 'Could not send password email. Please try again.',
+              title: 'Request Failed',
+              message: res.message || 'Unable to send password email.',
               type: 'warning',
               primaryText: 'OK'
             });
@@ -3041,8 +4003,8 @@
           }
 
           showPopup({
-            title: 'Password Sent',
-            message: res.message || 'Your password has been sent to your registered email address.',
+            title: 'Email Sent',
+            message: res.message || 'Password sent to your registered email.',
             type: 'success',
             primaryText: 'OK'
           });
@@ -3058,12 +4020,12 @@
         action: 'login',
         mobile: activeAuthMobile,
         password: password
-      }, true, 'Logging in...');
+      }, true, 'Signing in...');
 
       if (!res.success) {
         showPopup({
-          title: 'Login Failed',
-          message: res.message || 'The password you entered is incorrect. Please try again.',
+          title: 'Sign In Failed',
+          message: res.message || 'Incorrect password. Please try again.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3095,7 +4057,7 @@
       if (password.length < 4) {
         showPopup({
           title: 'Weak Password',
-          message: 'Password must be at least 4 characters long.',
+          message: 'Password must be at least 4 characters.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3105,7 +4067,7 @@
       if (password !== confirmPassword) {
         showPopup({
           title: 'Password Mismatch',
-          message: 'Password and Confirm Password must match.',
+          message: 'Passwords do not match. Please re-enter.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3125,7 +4087,7 @@
       if (!res.success) {
         showPopup({
           title: 'Registration Failed',
-          message: res.message || 'Could not create account. Please try again.',
+          message: res.message || 'Unable to create account. Try again.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3150,10 +4112,10 @@
       document.getElementById('overlay').classList.remove('open');
 
       showPopup({
-        title: 'Logout?',
-        message: 'Are you sure you want to logout from your account?',
+        title: 'Log Out',
+        message: 'Are you sure you want to log out of your account?',
         type: 'warning',
-        primaryText: 'Logout',
+        primaryText: 'Log Out',
         secondaryText: 'Cancel',
         onPrimary: () => {
           performLogout();
@@ -3168,7 +4130,10 @@
       activeAuthMobile = '';
       currentUser = null;
       savedBankDetails = null;
+      selectedWithdrawPackage = null;
+      withdrawMode = 'package';
       walletBalance = 0;
+      referralWalletBalance = 0;
       myPackagesData = [];
       transactionsData = [];
       adminPendingPackages = [];
@@ -3194,6 +4159,11 @@
       this.value = this.value.replace(/\D/g, '').slice(0, 10);
     });
 
+    // Keep UTR number input strictly numeric (12 digits)
+    document.getElementById('utrNumberInput').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 12);
+    });
+
     function formatBalanceINR(num) {
       return '₹' + Number(num || 0).toLocaleString('en-IN', {
         minimumFractionDigits: 2,
@@ -3203,14 +4173,20 @@
 
     function updateWalletDisplay() {
       walletBalance = Math.round(walletBalance * 100) / 100;
+      referralWalletBalance = Math.round(referralWalletBalance * 100) / 100;
+
       const formatted = formatBalanceINR(walletBalance);
+      const formattedRef = formatBalanceINR(referralWalletBalance);
+
       const homeBal = document.getElementById('balanceAmount');
       const wdBal = document.getElementById('withdrawAvailableBalance');
-      const wdInput = document.getElementById('withdrawAmount');
+      const refBal = document.getElementById('referralEarningsText');
 
       if (homeBal) homeBal.textContent = formatted;
-      if (wdBal) wdBal.textContent = formatted;
-      if (wdInput) wdInput.max = walletBalance > 0 ? walletBalance : 0;
+      if (refBal) refBal.textContent = formattedRef;
+      if (wdBal) {
+        wdBal.textContent = withdrawMode === 'referral' ? formattedRef : formatted;
+      }
     }
 
     function maskLast4Account(acc) {
@@ -3238,14 +4214,14 @@
 
     function getAmountSubLabel(tx) {
       if (tx.type === 'Withdrawal') {
-        if (isTxSuccessful(tx.status)) return 'Withdrawal Successful';
-        if (isTxFailed(tx.status)) return 'Withdrawal Failed (Amount Reversed to Wallet)';
-        return 'Withdrawal request Submitted';
+        if (isTxSuccessful(tx.status)) return 'Withdrawal completed';
+        if (isTxFailed(tx.status)) return 'Withdrawal failed · Refunded to wallet';
+        return 'Withdrawal request submitted';
       }
       if (tx.type === 'Package Purchase') {
-        if (isTxSuccessful(tx.status)) return 'Package Approved & Activated';
-        if (isTxFailed(tx.status)) return 'Package Request Rejected';
-        return 'Waiting for Admin Approval';
+        if (isTxSuccessful(tx.status)) return 'Package approved & active';
+        if (isTxFailed(tx.status)) return 'Package request rejected';
+        return 'Pending admin approval';
       }
       return tx.remark || '';
     }
@@ -3278,10 +4254,10 @@
 
       const bankRows = tx.type === 'Withdrawal'
         ? `
-          <div class="detail-list-row"><span>Account Number (Last 4)</span><strong>${maskLast4Account(tx.accountNumber)}</strong></div>
+          <div class="detail-list-row"><span>Account (Last 4)</span><strong>${maskLast4Account(tx.accountNumber)}</strong></div>
           <div class="detail-list-row"><span>UPI ID</span><strong>${tx.upiId || '-'}</strong></div>
-          <div class="detail-list-row"><span>Withdrawal Charge (${chargePercent}%)</span><strong style="color:#dc2626;">-${formatINR(tx.charge)}</strong></div>
-          <div class="detail-list-row"><span>Receive in Bank</span><strong style="color:#15803d;">${formatINR(tx.netReceive)}</strong></div>
+          <div class="detail-list-row"><span>Charge (${chargePercent}%)</span><strong style="color:#dc2626;">-${formatINR(tx.charge)}</strong></div>
+          <div class="detail-list-row"><span>Net Receivable</span><strong style="color:#15803d;">${formatINR(tx.netReceive)}</strong></div>
         `
         : '';
 
@@ -3323,7 +4299,7 @@
       if (!container) return;
 
       if (!transactionsData.length) {
-        container.innerHTML = `<div class="detail-list-row"><span>No transactions available</span></div>`;
+        container.innerHTML = `<div class="detail-list-row"><span>No transactions yet</span></div>`;
         return;
       }
 
@@ -3381,7 +4357,7 @@
     }
 
     function showPopup({
-      title = 'Information',
+      title = 'Notice',
       message = '',
       type = 'info',
       primaryText = 'OK',
@@ -3414,10 +4390,18 @@
         iconWrap.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
       }
 
+      const cleanMsg = String(message || '').trim();
       titleEl.textContent = title;
-      msgEl.textContent = message;
-      popupOnCloseCallback = onClose;
+      msgEl.textContent = cleanMsg;
 
+      // Professionally align multi-line or longer messages in a clean structured box
+      if (cleanMsg.includes('\n') || cleanMsg.length > 90) {
+        msgEl.classList.add('multiline-align');
+      } else {
+        msgEl.classList.remove('multiline-align');
+      }
+
+      popupOnCloseCallback = onClose;
       actionsEl.innerHTML = '';
 
       if (secondaryText) {
@@ -3473,6 +4457,43 @@
       return document.querySelector('.sub-page.open');
     }
 
+    /* ================= BOTTOM NAV VISIBILITY HELPER ================= */
+    function setBottomNavVisibility(visible) {
+      const bottomNav = document.getElementById('bottomNav');
+      if (bottomNav) {
+        bottomNav.style.display = visible ? 'flex' : 'none';
+      }
+    }
+
+    /* ================= ADMIN EXIT CONFIRMATION & SESSION LOCK ================= */
+    function isAdminPanelOpenAndLoggedIn() {
+      const adminPage = document.getElementById('adminPage');
+      return !!(isAdminAuthenticated && adminPage && adminPage.classList.contains('open'));
+    }
+
+    function lockAdminSession() {
+      isAdminAuthenticated = false;
+      syncAdminGateUI();
+      const idInput = document.getElementById('adminLoginUserId');
+      const passInput = document.getElementById('adminLoginPassword');
+      if (idInput) idInput.value = '';
+      if (passInput) passInput.value = '';
+    }
+
+    function confirmExitAdminPanel(onConfirm) {
+      showPopup({
+        title: 'Exit Admin Panel?',
+        message: 'You will need to sign in again to access the Admin Panel.',
+        type: 'warning',
+        primaryText: 'Exit',
+        secondaryText: 'Cancel',
+        onPrimary: () => {
+          lockAdminSession();
+          if (typeof onConfirm === 'function') onConfirm();
+        }
+      });
+    }
+
     function toggleMenu(pushHistory = true) {
       const drawer = document.getElementById('drawer');
       const overlay = document.getElementById('overlay');
@@ -3516,6 +4537,8 @@
       closeAllPages();
       document.getElementById(pageId).classList.add('open');
 
+      setBottomNavVisibility(pageId !== 'paymentPage');
+
       if (pageId === 'adminPage') {
         syncAdminGateUI();
         if (isAdminAuthenticated) {
@@ -3527,6 +4550,9 @@
       } else if (pageId === 'myPackagePage') {
         renderMyPackages();
         syncCurrentUserSilently();
+      } else if (pageId === 'refferalPage') {
+        updateWalletDisplay();
+        syncCurrentUserSilently();
       } else if (pageId === 'transactionPage') {
         renderTransactionsList();
         syncCurrentUserSilently();
@@ -3535,6 +4561,8 @@
       document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
       if (navElement) {
         navElement.classList.add('active');
+      } else if (pageId === 'withdrawPage') {
+        document.getElementById(withdrawMode === 'referral' ? 'navRefferal' : 'navPackage').classList.add('active');
       } else if (pageId === 'myPackagePage') {
         document.getElementById('navPackage').classList.add('active');
       } else if (pageId === 'refferalPage') {
@@ -3547,6 +4575,16 @@
     }
 
     function openPage(pageId, navElement = null, pushHistory = true) {
+      if (pageId !== 'adminPage' && isAdminPanelOpenAndLoggedIn()) {
+        confirmExitAdminPanel(() => {
+          applyPageView(pageId, navElement);
+          if (pushHistory) {
+            window.history.pushState({ view: 'page', pageId: pageId }, '', '#' + pageId);
+          }
+        });
+        return;
+      }
+
       applyPageView(pageId, navElement);
       if (pushHistory) {
         window.history.pushState({ view: 'page', pageId: pageId }, '', '#' + pageId);
@@ -3559,13 +4597,29 @@
       openPage(pageId, null, true);
     }
 
+    /* ================= DASHBOARD WALLET / ARROW CLICK -> OPEN MY PACKAGE ================= */
     function handleWithdrawButtonClick() {
+      openPage('myPackagePage', document.getElementById('navPackage'));
+    }
+
+    /* ================= REFERRAL EARNING WALLET WITHDRAW CLICK HANDLER ================= */
+    function handleReferralWithdrawClick() {
+      if (referralWalletBalance <= 0) {
+        showPopup({
+          title: 'Insufficient Balance',
+          message: 'Your Referral Earning Wallet balance is ₹0.00.\nInvite friends to earn referral rewards.',
+          type: 'warning',
+          primaryText: 'OK'
+        });
+        return;
+      }
+
       if (!savedBankDetails) {
         showPopup({
           title: 'Bank Details Required',
-          message: 'Please add your bank account details in your Profile before making a withdrawal.',
+          message: 'Add your bank details in Profile before withdrawing.',
           type: 'warning',
-          primaryText: 'Add Bank Details',
+          primaryText: 'Add Bank',
           secondaryText: 'Cancel',
           onPrimary: () => {
             openPage('profilePage');
@@ -3574,9 +4628,124 @@
         return;
       }
 
+      withdrawMode = 'referral';
+      selectedWithdrawPackage = null;
+
       updateWalletDisplay();
       applySettingsFromServer(appSettings);
-      document.getElementById('withdrawAmount').value = '';
+
+      const pageTitle = document.getElementById('withdrawPageTitle');
+      const balLabel = document.getElementById('withdrawBalanceLabel');
+      const srcLabel = document.getElementById('withdrawSourceLabel');
+      const pkgDisplay = document.getElementById('withdrawPackageDisplay');
+      const amtLabel = document.getElementById('withdrawAmountLabel');
+      const amountInput = document.getElementById('withdrawAmount');
+      const lockIcon = document.getElementById('withdrawAmountLockIcon');
+
+      if (pageTitle) pageTitle.textContent = 'Withdraw Referral';
+      if (balLabel) balLabel.textContent = 'Referral Earning Wallet';
+      if (srcLabel) srcLabel.textContent = 'Withdraw Source';
+      if (pkgDisplay) pkgDisplay.textContent = 'Referral Earnings';
+      if (amtLabel) amtLabel.textContent = 'Withdrawal Amount (₹)';
+
+      if (amountInput) {
+        amountInput.readOnly = false;
+        amountInput.removeAttribute('tabindex');
+        amountInput.value = referralWalletBalance;
+      }
+      if (lockIcon) lockIcon.style.display = 'none';
+
+      syncWithdrawBankDisplay();
+      updateWithdrawCalculation();
+      openPage('withdrawPage');
+    }
+
+    /* ================= PACKAGE-WISE WITHDRAW CLICK HANDLER ================= */
+    function handlePackageWithdrawClick(pkgIndex) {
+      const item = myPackagesData[pkgIndex];
+      if (!item) return;
+
+      const wdState = getPackageWithdrawState(item, pkgIndex);
+
+      if (wdState === 'done') {
+        renderMyPackages();
+        return;
+      }
+
+      if (wdState === 'pending') {
+        showPopup({
+          title: 'Withdrawal Pending',
+          message: `Your ₹${item.total} withdrawal request is under admin review.`,
+          type: 'info',
+          primaryText: 'OK'
+        });
+        return;
+      }
+
+      if (item.status !== 'Completed') {
+        let msg = 'Only completed packages are eligible for withdrawal.';
+        if (item.status === 'Running') {
+          const daysLeft = item.daysLeft !== undefined ? Math.max(0, Number(item.daysLeft)) : Number(item.tenure || 0);
+          msg = `Package ₹${item.pkg} is active (${daysLeft} days left).\nWithdraw ₹${item.total} once completed.`;
+        } else if (item.status === 'Pending') {
+          msg = `Package ₹${item.pkg} is pending admin approval.`;
+        } else if (item.status === 'Failed') {
+          msg = `Package ₹${item.pkg} was rejected and cannot be withdrawn.`;
+        }
+
+        showPopup({
+          title: 'Withdrawal Locked',
+          message: msg,
+          type: 'warning',
+          primaryText: 'OK'
+        });
+        return;
+      }
+
+      if (!savedBankDetails) {
+        showPopup({
+          title: 'Bank Details Required',
+          message: 'Add your bank details in Profile before withdrawing.',
+          type: 'warning',
+          primaryText: 'Add Bank',
+          secondaryText: 'Cancel',
+          onPrimary: () => {
+            openPage('profilePage');
+          }
+        });
+        return;
+      }
+
+      withdrawMode = 'package';
+      selectedWithdrawPackage = {
+        ...item,
+        _pkgKey: getPackageUniqueKey(item, pkgIndex)
+      };
+
+      updateWalletDisplay();
+      applySettingsFromServer(appSettings);
+
+      const pageTitle = document.getElementById('withdrawPageTitle');
+      const balLabel = document.getElementById('withdrawBalanceLabel');
+      const srcLabel = document.getElementById('withdrawSourceLabel');
+      const pkgDisplay = document.getElementById('withdrawPackageDisplay');
+      const amtLabel = document.getElementById('withdrawAmountLabel');
+      const amountInput = document.getElementById('withdrawAmount');
+      const lockIcon = document.getElementById('withdrawAmountLockIcon');
+
+      if (pageTitle) pageTitle.textContent = 'Withdraw Funds';
+      if (balLabel) balLabel.textContent = 'Available Balance';
+      if (srcLabel) srcLabel.textContent = 'Selected Package';
+      if (pkgDisplay) pkgDisplay.textContent = `₹${item.pkg} Plan (Return ₹${item.total})`;
+      if (amtLabel) amtLabel.textContent = 'Total Return Amount (Locked)';
+
+      if (amountInput) {
+        amountInput.value = Number(item.total || 0);
+        amountInput.readOnly = true;
+        amountInput.setAttribute('tabindex', '-1');
+      }
+      if (lockIcon) lockIcon.style.display = 'flex';
+
       syncWithdrawBankDisplay();
       updateWithdrawCalculation();
       openPage('withdrawPage');
@@ -3584,6 +4753,7 @@
 
     function applyHomeView() {
       closeAllPages();
+      setBottomNavVisibility(true);
       document.getElementById('drawer').classList.remove('open');
       document.getElementById('overlay').classList.remove('open');
       document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
@@ -3591,6 +4761,20 @@
     }
 
     function goHome(fromActionSubmit = false) {
+      if (isAdminPanelOpenAndLoggedIn()) {
+        confirmExitAdminPanel(() => {
+          if (fromActionSubmit && (getActiveSubPage() || isDrawerOpen())) {
+            window.history.back();
+            return;
+          }
+          applyHomeView();
+          if (!window.history.state || window.history.state.view !== 'home') {
+            window.history.pushState({ view: 'home' }, '', '#home');
+          }
+        });
+        return;
+      }
+
       if (fromActionSubmit && (getActiveSubPage() || isDrawerOpen())) {
         window.history.back();
         return;
@@ -3602,6 +4786,17 @@
     }
 
     function handleBackClick() {
+      if (isAdminPanelOpenAndLoggedIn()) {
+        confirmExitAdminPanel(() => {
+          if (getActiveSubPage() || isDrawerOpen()) {
+            window.history.back();
+          } else {
+            applyHomeView();
+          }
+        });
+        return;
+      }
+
       if (getActiveSubPage() || isDrawerOpen()) {
         window.history.back();
       } else {
@@ -3615,6 +4810,14 @@
 
       if (!isAuthenticated) {
         goBackToMobileStep();
+        return;
+      }
+
+      if (isAdminPanelOpenAndLoggedIn()) {
+        window.history.pushState({ view: 'page', pageId: 'adminPage' }, '', '#adminPage');
+        confirmExitAdminPanel(() => {
+          window.history.back();
+        });
         return;
       }
 
@@ -3647,7 +4850,7 @@
       if (!res.success) {
         showPopup({
           title: 'Access Denied',
-          message: res.message || 'Invalid Admin User ID or Password.',
+          message: res.message || 'Invalid Admin ID or password.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3660,7 +4863,7 @@
       adminPendingPackages = Array.isArray(res.pendingPackages) ? res.pendingPackages : [];
       adminPendingWithdrawals = Array.isArray(res.pendingWithdrawals) ? res.pendingWithdrawals : [];
       if (Array.isArray(res.plans)) {
-        plansData = res.plans;
+        plansData = applySavedPlanOrder(res.plans);
         renderAllPlans();
       }
       if (res.settings) {
@@ -3703,23 +4906,23 @@
       const adminPassword = document.getElementById('settingAdminPassword').value.trim();
 
       if (!adminUpiId) {
-        showPopup({ title: 'Invalid UPI ID', message: 'Please enter a valid Admin UPI ID.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Invalid UPI ID', message: 'Enter a valid Admin UPI ID.', type: 'warning', primaryText: 'OK' });
         return;
       }
       if (!adminUserId || adminPassword.length < 4) {
-        showPopup({ title: 'Invalid Credentials', message: 'Admin User ID and Password (min 4 characters) are required.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Invalid Credentials', message: 'Admin ID and password (min 4 characters) are required.', type: 'warning', primaryText: 'OK' });
         return;
       }
       if (minWithdrawal <= 0) {
-        showPopup({ title: 'Invalid Minimum Limit', message: 'Minimum withdrawal must be greater than ₹0.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Invalid Limit', message: 'Minimum withdrawal must exceed ₹0.', type: 'warning', primaryText: 'OK' });
         return;
       }
       if (maxWithdrawal < minWithdrawal) {
-        showPopup({ title: 'Invalid Limit', message: 'Maximum withdrawal must be greater than or equal to Minimum withdrawal.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Invalid Limit', message: 'Maximum limit cannot be less than minimum limit.', type: 'warning', primaryText: 'OK' });
         return;
       }
       if (withdrawalCharge < 0 || withdrawalCharge > 100) {
-        showPopup({ title: 'Invalid Charge', message: 'Withdrawal charge must be between 0% and 100%.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Invalid Charge', message: 'Charge must be between 0% and 100%.', type: 'warning', primaryText: 'OK' });
         return;
       }
 
@@ -3734,7 +4937,7 @@
       }, true, 'Saving settings...');
 
       if (!res.success) {
-        showPopup({ title: 'Error', message: res.message || 'Could not save settings.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Save Failed', message: res.message || 'Unable to save settings.', type: 'warning', primaryText: 'OK' });
         return;
       }
 
@@ -3744,7 +4947,7 @@
 
       showPopup({
         title: 'Settings Saved',
-        message: 'Admin UPI ID, withdrawal limits, charge, Admin User ID, and Password have been saved to Google Sheet.',
+        message: 'App and admin settings updated successfully.',
         type: 'success',
         primaryText: 'OK'
       });
@@ -3763,8 +4966,8 @@
 
       if (accountNumber !== confirmAccountNumber) {
         showPopup({
-          title: 'Account Number Mismatch',
-          message: 'Account Number and Confirm Account Number must be identical.',
+          title: 'Account Mismatch',
+          message: 'Account numbers do not match.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3782,8 +4985,8 @@
 
       if (!res.success) {
         showPopup({
-          title: 'Error',
-          message: res.message || 'Failed to save bank details.',
+          title: 'Save Failed',
+          message: res.message || 'Unable to save bank details.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3799,8 +5002,8 @@
       syncWithdrawBankDisplay();
 
       showPopup({
-        title: 'Bank Details Saved',
-        message: 'Your bank details have been saved successfully.',
+        title: 'Details Saved',
+        message: 'Your bank details have been updated.',
         type: 'success',
         primaryText: 'Done'
       });
@@ -3838,7 +5041,7 @@
       document.getElementById('bankFormMode').style.display = 'block';
       document.getElementById('editBankBtn').style.display = 'none';
       document.getElementById('cancelBankEditBtn').style.display = 'block';
-      document.getElementById('submitBankBtn').textContent = 'Update Bank Details';
+      document.getElementById('submitBankBtn').textContent = 'Update Details';
     }
 
     function cancelBankEdit() {
@@ -3863,11 +5066,13 @@
 
       const chargeLabel = document.getElementById('wdChargeLabel');
       if (chargeLabel) {
-        chargeLabel.textContent = `Withdrawal Charges (${appSettings.withdrawalCharge}%)`;
+        chargeLabel.textContent = `Withdrawal Charge (${appSettings.withdrawalCharge}%)`;
       }
 
       if (!amountInput || isNaN(rawAmount) || rawAmount <= 0) {
         detailsSection.classList.remove('visible');
+        const grossEl = document.getElementById('wdGrossDisplay');
+        if (grossEl) grossEl.textContent = '₹0.00';
         document.getElementById('wdChargeDisplay').textContent = '-₹0.00';
         document.getElementById('wdNetReceiveDisplay').textContent = '₹0.00';
         return;
@@ -3879,6 +5084,8 @@
       const charge = rawAmount * (appSettings.withdrawalCharge / 100);
       const netReceive = rawAmount - charge;
 
+      const grossEl = document.getElementById('wdGrossDisplay');
+      if (grossEl) grossEl.textContent = formatINR(rawAmount);
       document.getElementById('wdChargeDisplay').textContent = '-' + formatINR(charge);
       document.getElementById('wdNetReceiveDisplay').textContent = formatINR(netReceive);
     }
@@ -3890,9 +5097,9 @@
       if (!savedBankDetails) {
         showPopup({
           title: 'Bank Details Required',
-          message: 'Please add your bank account details in your Profile before making a withdrawal.',
+          message: 'Add your bank details in Profile before withdrawing.',
           type: 'warning',
-          primaryText: 'Add Bank Details',
+          primaryText: 'Add Bank',
           secondaryText: 'Cancel',
           onPrimary: () => {
             openPage('profilePage');
@@ -3901,12 +5108,112 @@
         return;
       }
 
-      const amount = parseFloat(document.getElementById('withdrawAmount').value) || 0;
+      // ================= REFERRAL EARNING WALLET WITHDRAWAL =================
+      if (withdrawMode === 'referral') {
+        const amount = parseFloat(document.getElementById('withdrawAmount').value);
+
+        if (isNaN(amount) || amount <= 0) {
+          showPopup({
+            title: 'Invalid Amount',
+            message: 'Enter a valid withdrawal amount.',
+            type: 'warning',
+            primaryText: 'OK'
+          });
+          return;
+        }
+
+        if (amount < appSettings.minWithdrawal) {
+          showPopup({
+            title: 'Minimum Limit',
+            message: `Minimum withdrawal is ₹${appSettings.minWithdrawal}.`,
+            type: 'warning',
+            primaryText: 'OK'
+          });
+          return;
+        }
+
+        if (amount > appSettings.maxWithdrawal) {
+          showPopup({
+            title: 'Maximum Limit',
+            message: `Maximum withdrawal is ₹${appSettings.maxWithdrawal}.`,
+            type: 'warning',
+            primaryText: 'OK'
+          });
+          return;
+        }
+
+        if (amount > referralWalletBalance) {
+          showPopup({
+            title: 'Insufficient Balance',
+            message: `Referral Wallet: ${formatBalanceINR(referralWalletBalance)}\nRequested: ${formatBalanceINR(amount)}`,
+            type: 'warning',
+            primaryText: 'OK'
+          });
+          return;
+        }
+
+        const txId = generateTransactionId();
+
+        const res = await callApi({
+          action: 'submitWithdraw',
+          withdrawSource: 'referral',
+          mobile: currentUser.mobile,
+          amount: amount,
+          txId: txId,
+          packageId: 'REFERRAL_WALLET',
+          bankName: savedBankDetails.bankName,
+          accountNumber: savedBankDetails.accountNumber,
+          ifscCode: savedBankDetails.ifscCode,
+          upiId: savedBankDetails.upiId
+        }, true, 'Submitting request...');
+
+        if (!res.success) {
+          showPopup({
+            title: 'Withdrawal Failed',
+            message: res.message || 'Unable to submit withdrawal request.',
+            type: 'warning',
+            primaryText: 'OK'
+          });
+          return;
+        }
+
+        applyUserDataFromServer(res);
+
+        document.getElementById('withdrawAmount').value = '';
+        updateWithdrawCalculation();
+
+        if (res.newTransaction) {
+          showTransactionReceiptPopup(res.newTransaction, () => {
+            applyPageView('refferalPage', document.getElementById('navRefferal'));
+            window.history.replaceState({ view: 'page', pageId: 'refferalPage' }, '', '#refferalPage');
+          });
+        } else {
+          applyPageView('refferalPage', document.getElementById('navRefferal'));
+          window.history.replaceState({ view: 'page', pageId: 'refferalPage' }, '', '#refferalPage');
+        }
+        return;
+      }
+
+      // ================= PACKAGE RETURN WITHDRAWAL =================
+      if (!selectedWithdrawPackage || selectedWithdrawPackage.status !== 'Completed') {
+        showPopup({
+          title: 'Package Required',
+          message: 'Select a completed package from My Package to withdraw.',
+          type: 'warning',
+          primaryText: 'My Package',
+          onPrimary: () => {
+            openPage('myPackagePage', document.getElementById('navPackage'));
+          }
+        });
+        return;
+      }
+
+      const amount = Number(selectedWithdrawPackage.total || 0);
 
       if (amount <= 0) {
         showPopup({
           title: 'Invalid Amount',
-          message: 'Please enter a valid withdrawal amount.',
+          message: 'Invalid package return amount.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3916,7 +5223,7 @@
       if (amount < appSettings.minWithdrawal) {
         showPopup({
           title: 'Minimum Limit',
-          message: `Minimum withdrawal amount is ₹${appSettings.minWithdrawal}.`,
+          message: `Minimum withdrawal is ₹${appSettings.minWithdrawal}.`,
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3926,7 +5233,7 @@
       if (amount > appSettings.maxWithdrawal) {
         showPopup({
           title: 'Maximum Limit',
-          message: `Maximum withdrawal amount is ₹${appSettings.maxWithdrawal}.`,
+          message: `Maximum withdrawal is ₹${appSettings.maxWithdrawal}.`,
           type: 'warning',
           primaryText: 'OK'
         });
@@ -3936,34 +5243,45 @@
       if (amount > walletBalance) {
         showPopup({
           title: 'Insufficient Balance',
-          message: `Your available balance is ${formatBalanceINR(walletBalance)}. Please enter a lower amount.`,
+          message: `Available: ${formatBalanceINR(walletBalance)}\nRequired: ${formatBalanceINR(amount)}`,
           type: 'warning',
           primaryText: 'OK'
         });
         return;
       }
 
+      const txId = generateTransactionId();
+
       const res = await callApi({
         action: 'submitWithdraw',
+        withdrawSource: 'package',
         mobile: currentUser.mobile,
         amount: amount,
-        txId: generateTransactionId(),
+        txId: txId,
+        packageId: selectedWithdrawPackage.id || selectedWithdrawPackage._pkgKey || '',
         bankName: savedBankDetails.bankName,
         accountNumber: savedBankDetails.accountNumber,
         ifscCode: savedBankDetails.ifscCode,
         upiId: savedBankDetails.upiId
-      }, true, 'Submitting withdrawal...');
+      }, true, 'Submitting request...');
 
       if (!res.success) {
         showPopup({
           title: 'Withdrawal Failed',
-          message: res.message || 'Could not submit withdrawal request.',
+          message: res.message || 'Unable to submit withdrawal request.',
           type: 'warning',
           primaryText: 'OK'
         });
         return;
       }
 
+      const finalTxId = (res.newTransaction && res.newTransaction.id) ? res.newTransaction.id : txId;
+
+      if (selectedWithdrawPackage._pkgKey) {
+        savePkgWithdrawEntry(selectedWithdrawPackage._pkgKey, finalTxId);
+      }
+
+      selectedWithdrawPackage = null;
       applyUserDataFromServer(res);
 
       document.getElementById('withdrawAmount').value = '';
@@ -3971,10 +5289,12 @@
 
       if (res.newTransaction) {
         showTransactionReceiptPopup(res.newTransaction, () => {
-          goHome(true);
+          applyPageView('myPackagePage', document.getElementById('navPackage'));
+          window.history.replaceState({ view: 'page', pageId: 'myPackagePage' }, '', '#myPackagePage');
         });
       } else {
-        goHome(true);
+        applyPageView('myPackagePage', document.getElementById('navPackage'));
+        window.history.replaceState({ view: 'page', pageId: 'myPackagePage' }, '', '#myPackagePage');
       }
     }
 
@@ -3994,8 +5314,8 @@
 
       if (!res.success) {
         showPopup({
-          title: 'Error',
-          message: res.message || 'Could not submit support query.',
+          title: 'Submission Failed',
+          message: res.message || 'Unable to send your message.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -4004,8 +5324,8 @@
 
       input.value = '';
       showPopup({
-        title: 'Query Submitted',
-        message: `Your support message has been submitted (Ticket: ${res.ticketId || '-'}). Our team will contact you shortly.`,
+        title: 'Message Sent',
+        message: `Ticket ID: ${res.ticketId || '-'}\nOur support team will reach out shortly.`,
         type: 'success',
         primaryText: 'OK'
       });
@@ -4017,8 +5337,8 @@
         navigator.clipboard.writeText(code).catch(() => {});
       }
       showPopup({
-        title: 'Referral Code Copied',
-        message: `Referral code ${code} has been copied to your clipboard.`,
+        title: 'Code Copied',
+        message: `Referral code ${code} copied to clipboard.`,
         type: 'success',
         primaryText: 'OK'
       });
@@ -4031,8 +5351,8 @@
         navigator.clipboard.writeText(link).catch(() => {});
       }
       showPopup({
-        title: 'Referral Link Copied',
-        message: `Your referral link has been copied:\n${link}`,
+        title: 'Link Copied',
+        message: `Referral link copied:\n${link}`,
         type: 'success',
         primaryText: 'OK'
       });
@@ -4045,7 +5365,7 @@
       }
       showPopup({
         title: 'UPI ID Copied',
-        message: `UPI ID ${activeUpi} copied to clipboard.`,
+        message: `${activeUpi} copied to clipboard.`,
         type: 'success',
         primaryText: 'OK'
       });
@@ -4059,7 +5379,7 @@
       adminPendingPackages = Array.isArray(res.pendingPackages) ? res.pendingPackages : [];
       adminPendingWithdrawals = Array.isArray(res.pendingWithdrawals) ? res.pendingWithdrawals : [];
       if (Array.isArray(res.plans)) {
-        plansData = res.plans;
+        plansData = applySavedPlanOrder(res.plans);
         renderAllPlans();
       }
       if (res.settings) {
@@ -4120,18 +5440,18 @@
       const tx = adminPendingPackages.find(item => item.id === txId);
       const res = await callApi({ action: 'approvePackage', txId }, true, 'Approving package...');
       if (!res.success) {
-        showPopup({ title: 'Error', message: res.message || 'Approval failed.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Approval Failed', message: res.message || 'Unable to approve package.', type: 'warning', primaryText: 'OK' });
         return;
       }
 
       adminPendingPackages = res.pendingPackages || [];
       adminPendingWithdrawals = res.pendingWithdrawals || [];
       renderAdminRequests();
-      syncCurrentUserSilently();
+      await syncCurrentUserSilently();
 
       showPopup({
         title: 'Package Approved',
-        message: tx ? `Package ₹${tx.amount} (UTR: ${tx.utr}) has been approved and is now Successful.` : 'Package approved.',
+        message: tx ? `Amount: ₹${tx.amount}\nUTR: ${tx.utr}\nStatus: Active` : 'Package approved successfully.',
         type: 'success',
         primaryText: 'OK'
       });
@@ -4141,18 +5461,18 @@
       const tx = adminPendingPackages.find(item => item.id === txId);
       const res = await callApi({ action: 'rejectPackage', txId }, true, 'Rejecting package...');
       if (!res.success) {
-        showPopup({ title: 'Error', message: res.message || 'Rejection failed.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Action Failed', message: res.message || 'Unable to reject package.', type: 'warning', primaryText: 'OK' });
         return;
       }
 
       adminPendingPackages = res.pendingPackages || [];
       adminPendingWithdrawals = res.pendingWithdrawals || [];
       renderAdminRequests();
-      syncCurrentUserSilently();
+      await syncCurrentUserSilently();
 
       showPopup({
         title: 'Package Rejected',
-        message: tx ? `Package ₹${tx.amount} request has been marked as Failed.` : 'Package rejected.',
+        message: tx ? `Package ₹${tx.amount} request marked as Failed.` : 'Package request rejected.',
         type: 'warning',
         primaryText: 'OK'
       });
@@ -4181,7 +5501,7 @@
           </div>
           <div class="admin-req-details">
             <div>User: <strong>${tx.userName || '-'} (${tx.mobile || '-'})</strong></div>
-            <div>Receive in Bank: <strong style="color:#15803d;">${formatINR(tx.netReceive)}</strong></div>
+            <div>Net Receivable: <strong style="color:#15803d;">${formatINR(tx.netReceive)}</strong></div>
             <div>Account: <strong>${maskLast4Account(tx.accountNumber)}</strong> | UPI: <strong>${tx.upiId || '-'}</strong></div>
             <div>TX ID: <strong>${tx.id}</strong></div>
             <div>Time: <strong>${formatRealDateTime(tx.dateTime)}</strong></div>
@@ -4198,18 +5518,26 @@
       const tx = adminPendingWithdrawals.find(item => item.id === txId);
       const res = await callApi({ action: 'approveWithdrawal', txId }, true, 'Approving withdrawal...');
       if (!res.success) {
-        showPopup({ title: 'Error', message: res.message || 'Approval failed.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Approval Failed', message: res.message || 'Unable to approve withdrawal.', type: 'warning', primaryText: 'OK' });
         return;
       }
 
       adminPendingPackages = res.pendingPackages || [];
       adminPendingWithdrawals = res.pendingWithdrawals || [];
       renderAdminRequests();
-      syncCurrentUserSilently();
+
+      const localTx = transactionsData.find(item => String(item.id) === String(txId));
+      if (localTx) {
+        localTx.status = 'Successful';
+        renderTransactionsList();
+        renderMyPackages();
+      }
+
+      await syncCurrentUserSilently();
 
       showPopup({
         title: 'Withdrawal Approved',
-        message: tx ? `Withdrawal of ${formatINR(tx.amount)} has been marked Successful.` : 'Withdrawal approved.',
+        message: tx ? `${formatINR(tx.amount)} withdrawal marked Successful.` : 'Withdrawal approved.',
         type: 'success',
         primaryText: 'OK'
       });
@@ -4219,26 +5547,34 @@
       const tx = adminPendingWithdrawals.find(item => item.id === txId);
       const res = await callApi({ action: 'rejectWithdrawal', txId }, true, 'Rejecting withdrawal...');
       if (!res.success) {
-        showPopup({ title: 'Error', message: res.message || 'Rejection failed.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Action Failed', message: res.message || 'Unable to reject withdrawal.', type: 'warning', primaryText: 'OK' });
         return;
       }
 
       adminPendingPackages = res.pendingPackages || [];
       adminPendingWithdrawals = res.pendingWithdrawals || [];
       renderAdminRequests();
-      syncCurrentUserSilently();
+
+      const localTx = transactionsData.find(item => String(item.id) === String(txId));
+      if (localTx) {
+        localTx.status = 'Failed';
+        renderTransactionsList();
+        renderMyPackages();
+      }
+
+      await syncCurrentUserSilently();
 
       showPopup({
         title: 'Withdrawal Rejected',
         message: tx
-          ? `Withdrawal marked as Failed.\n${formatINR(tx.amount)} has been reversed to wallet and added to Transaction History.`
-          : 'Withdrawal rejected and amount reversed.',
+          ? `Status: Failed\n${formatINR(tx.amount)} refunded to user wallet.`
+          : 'Withdrawal rejected and refunded.',
         type: 'warning',
         primaryText: 'OK'
       });
     }
 
-    /* ================= ADMIN PLAN CRUD FUNCTIONS ================= */
+    /* ================= ADMIN PLAN CRUD & POSITION ADJUST FUNCTIONS ================= */
     function renderAllPlans() {
       renderHomePlans();
       renderAdminPlans();
@@ -4250,7 +5586,7 @@
 
       if (!plansData.length) {
         if (popularHeader) popularHeader.style.display = 'none';
-        plansList.innerHTML = `<div class="empty-state-box" id="emptyPlansState">No plans added yet.</div>`;
+        plansList.innerHTML = `<div class="empty-state-box" id="emptyPlansState">No plans available yet.</div>`;
         return;
       }
 
@@ -4259,22 +5595,23 @@
       plansList.innerHTML = plansData.map(plan => {
         const dailyText = formatDaily(plan.total, plan.tenure);
         return `
-          <div class="plan-card">
-            <div class="plan-header">
-              <div>
-                <span class="package-label">Package</span>
-                <span class="package-amount">₹${plan.pkg}</span>
+          <div class="popular-plan-card">
+            <div class="popular-plan-top">
+              <div class="popular-pkg-block">
+                <span class="popular-pkg-label">Package</span>
+                <span class="popular-pkg-amount">₹${plan.pkg}</span>
               </div>
-              <span class="tenure-badge">Tenure: ${plan.tenure} Days</span>
+              <div class="popular-badges-right">
+                <span class="popular-return-tag">Tenure: <strong>${plan.tenure} Days</strong></span>
+                <span class="popular-return-tag">Total Return: <strong>₹${plan.total}</strong></span>
+              </div>
             </div>
-            <div class="plan-details">
-              <div class="metrics-group">
-                <div class="daily-info">
-                  <span>Daily Earning</span>
-                  <strong>${dailyText}</strong>
-                </div>
+            <div class="popular-bottom-row">
+              <div class="daily-inline-pill">
+                <span>Daily Earning</span>
+                <strong>${dailyText}</strong>
               </div>
-              <button class="buy-btn" onclick="activatePlan(${plan.pkg}, ${plan.total}, ${plan.tenure})">Buy</button>
+              <button class="buy-btn" onclick="activatePlan(${plan.pkg}, ${plan.total}, ${plan.tenure})">Buy Now</button>
             </div>
           </div>
         `;
@@ -4295,8 +5632,12 @@
         return;
       }
 
-      adminList.innerHTML = plansData.map(plan => {
+      const lastIndex = plansData.length - 1;
+
+      adminList.innerHTML = plansData.map((plan, idx) => {
         const dailyText = formatDaily(plan.total, plan.tenure);
+        const isFirst = idx === 0;
+        const isLast = idx === lastIndex;
         return `
           <div class="admin-plan-item">
             <div class="admin-plan-top">
@@ -4307,6 +5648,15 @@
               <span>Daily Earning: <strong style="color:#15803d;">${dailyText}</strong></span>
               <span>Total Return: <strong>₹${plan.total}</strong></span>
             </div>
+            <div class="admin-order-bar">
+              <span class="admin-order-badge">Position #${idx + 1}</span>
+              <div class="admin-order-btns">
+                <button type="button" class="admin-order-btn" onclick="movePlanPosition('${plan.id}', 'top')" ${isFirst ? 'disabled' : ''} title="Move to Top">Top</button>
+                <button type="button" class="admin-order-btn" onclick="movePlanPosition('${plan.id}', 'up')" ${isFirst ? 'disabled' : ''} title="Move Up">▲</button>
+                <button type="button" class="admin-order-btn" onclick="movePlanPosition('${plan.id}', 'down')" ${isLast ? 'disabled' : ''} title="Move Down">▼</button>
+                <button type="button" class="admin-order-btn" onclick="movePlanPosition('${plan.id}', 'bottom')" ${isLast ? 'disabled' : ''} title="Move to Bottom">Bottom</button>
+              </div>
+            </div>
             <div class="admin-plan-actions">
               <button type="button" class="admin-action-btn admin-edit-btn" onclick="startEditPlan('${plan.id}')">Edit</button>
               <button type="button" class="admin-action-btn admin-delete-btn" onclick="confirmDeletePlan('${plan.id}')">Delete</button>
@@ -4314,6 +5664,46 @@
           </div>
         `;
       }).join('');
+    }
+
+    async function movePlanPosition(planId, direction) {
+      const idx = plansData.findIndex(p => String(p.id) === String(planId));
+      if (idx === -1) return;
+
+      let targetIdx = idx;
+      if (direction === 'top') {
+        targetIdx = 0;
+      } else if (direction === 'up') {
+        targetIdx = Math.max(0, idx - 1);
+      } else if (direction === 'down') {
+        targetIdx = Math.min(plansData.length - 1, idx + 1);
+      } else if (direction === 'bottom') {
+        targetIdx = plansData.length - 1;
+      }
+
+      if (targetIdx === idx) return;
+
+      const [movedPlan] = plansData.splice(idx, 1);
+      plansData.splice(targetIdx, 0, movedPlan);
+
+      savePlanOrder(plansData);
+      renderAllPlans();
+
+      if (currentUser && currentUser.mobile) {
+        saveUserSession({
+          user: currentUser,
+          plans: plansData,
+          myPackages: myPackagesData,
+          transactions: transactionsData,
+          settings: appSettings
+        });
+      }
+
+      callApi({
+        action: 'reorderPlans',
+        orderedIds: plansData.map(p => p.id),
+        plans: plansData
+      }, false).catch(() => {});
     }
 
     async function savePlanForm(event) {
@@ -4333,17 +5723,17 @@
         }, true, 'Updating plan...');
 
         if (!res.success) {
-          showPopup({ title: 'Error', message: res.message || 'Could not update plan.', type: 'warning', primaryText: 'OK' });
+          showPopup({ title: 'Update Failed', message: res.message || 'Unable to update plan.', type: 'warning', primaryText: 'OK' });
           return;
         }
 
-        plansData = res.plans || plansData;
+        plansData = applySavedPlanOrder(res.plans || plansData);
         cancelPlanEdit();
         renderAllPlans();
 
         showPopup({
           title: 'Plan Updated',
-          message: `The ₹${pkg} plan has been updated successfully.`,
+          message: `₹${pkg} plan updated successfully.`,
           type: 'success',
           primaryText: 'OK'
         });
@@ -4359,17 +5749,18 @@
       }, true, 'Adding plan...');
 
       if (!res.success) {
-        showPopup({ title: 'Error', message: res.message || 'Could not add plan.', type: 'warning', primaryText: 'OK' });
+        showPopup({ title: 'Error', message: res.message || 'Unable to add plan.', type: 'warning', primaryText: 'OK' });
         return;
       }
 
-      plansData = res.plans || plansData;
+      plansData = applySavedPlanOrder(res.plans || plansData);
+      savePlanOrder(plansData);
       renderAllPlans();
       event.target.reset();
 
       showPopup({
         title: 'Plan Added',
-        message: `The new ₹${pkg} plan has been added to Popular Plans.`,
+        message: `₹${pkg} plan added to Popular Plans.`,
         type: 'success',
         primaryText: 'OK',
         onPrimary: () => {
@@ -4415,25 +5806,26 @@
 
       showPopup({
         title: 'Delete Plan?',
-        message: `Are you sure you want to delete the ₹${plan.pkg} plan (${plan.tenure} Days)?`,
+        message: `Remove the ₹${plan.pkg} plan (${plan.tenure} Days)?`,
         type: 'warning',
         primaryText: 'Delete',
         secondaryText: 'Cancel',
         onPrimary: async () => {
           const res = await callApi({ action: 'deletePlan', id: planId }, true, 'Deleting plan...');
           if (!res.success) {
-            showPopup({ title: 'Error', message: res.message || 'Could not delete plan.', type: 'warning', primaryText: 'OK' });
+            showPopup({ title: 'Delete Failed', message: res.message || 'Unable to delete plan.', type: 'warning', primaryText: 'OK' });
             return;
           }
 
-          plansData = res.plans || [];
+          plansData = applySavedPlanOrder(res.plans || []);
+          savePlanOrder(plansData);
           if (editingPlanId === planId) {
             cancelPlanEdit();
           }
           renderAllPlans();
           showPopup({
             title: 'Plan Deleted',
-            message: `The ₹${plan.pkg} plan has been removed.`,
+            message: `₹${plan.pkg} plan has been removed.`,
             type: 'success',
             primaryText: 'OK'
           });
@@ -4441,61 +5833,149 @@
       });
     }
 
-    /* ================= MY PACKAGES RENDER ================= */
+    /* ================= MY PACKAGES RENDER (PENDING: WITHDRAW PENDING | APPROVED: REMOVED FROM LIST) ================= */
     function renderMyPackages() {
       const myPackagesList = document.getElementById('myPackagesList');
       if (!myPackagesList) return;
 
-      if (!myPackagesData.length) {
+      const visiblePackages = myPackagesData
+        .map((item, idx) => ({ item, idx, wdState: getPackageWithdrawState(item, idx) }))
+        .filter(entry => entry.wdState !== 'done');
+
+      if (!visiblePackages.length) {
         myPackagesList.innerHTML = `<div class="empty-state-box" id="emptyMyPackagesState">No active packages yet.</div>`;
         return;
       }
 
-      myPackagesList.innerHTML = myPackagesData.map(item => {
+      const lockIconSvg = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      `;
+
+      myPackagesList.innerHTML = visiblePackages.map(({ item, idx, wdState }) => {
         const dailyText = formatDaily(item.total, item.tenure);
-        const daysLeft = item.daysLeft !== undefined ? item.daysLeft : item.tenure;
+        const totalTenure = Math.max(1, Number(item.tenure) || 1);
+        const daysLeft = item.daysLeft !== undefined ? Math.max(0, Number(item.daysLeft)) : totalTenure;
+        const startDateStr = getPackageStartDate(item);
+
         let badgeClass = 'status-pending';
         let labelText = 'Pending Approval';
-        let rightBadge = `${item.tenure} Days`;
+        let rightBadge = `${totalTenure} Days`;
+        let rightPillClass = 'my-pkg-days-pill pending';
+        let completedDays = 0;
+        let progressPercent = 0;
+        let startDateLabel = 'Date:';
+
+        let withdrawBtnClass = 'pkg-withdraw-btn locked';
+        let withdrawBtnLabel = 'Withdraw';
+        let withdrawBtnIcon = lockIconSvg;
 
         if (item.status === 'Running') {
           badgeClass = 'status-active';
           labelText = 'Active Package';
           rightBadge = `${daysLeft} Days Left`;
-        } else if (item.status === 'Completed') {
+          rightPillClass = 'my-pkg-days-pill';
+          completedDays = Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
+          progressPercent = Math.round((completedDays / totalTenure) * 100);
+          startDateLabel = 'Start:';
+          withdrawBtnClass = 'pkg-withdraw-btn locked';
+          withdrawBtnLabel = 'Withdraw';
+          withdrawBtnIcon = lockIconSvg;
+        } else if (item.status === 'Completed' || item.status === 'Withdrawn') {
           badgeClass = 'status-credit';
           labelText = 'Completed Package';
           rightBadge = 'Completed';
+          rightPillClass = 'my-pkg-days-pill completed';
+          completedDays = totalTenure;
+          progressPercent = 100;
+          startDateLabel = 'Start:';
+
+          if (wdState === 'pending') {
+            withdrawBtnClass = 'pkg-withdraw-btn pending-wd';
+            withdrawBtnLabel = 'Withdraw Pending';
+            withdrawBtnIcon = `
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            `;
+          } else {
+            withdrawBtnClass = 'pkg-withdraw-btn ready';
+            withdrawBtnLabel = 'Withdraw';
+            withdrawBtnIcon = '';
+          }
         } else if (item.status === 'Failed') {
           badgeClass = 'status-failed';
           labelText = 'Package Rejected';
           rightBadge = 'Failed';
+          rightPillClass = 'my-pkg-days-pill failed';
+          completedDays = 0;
+          progressPercent = 0;
+          startDateLabel = 'Date:';
+          withdrawBtnClass = 'pkg-withdraw-btn locked';
+          withdrawBtnLabel = 'Withdraw';
+          withdrawBtnIcon = lockIconSvg;
+        } else {
+          withdrawBtnClass = 'pkg-withdraw-btn locked';
+          withdrawBtnLabel = 'Withdraw';
+          withdrawBtnIcon = lockIconSvg;
         }
 
+        const startDateBadgeHtml = `
+          <div class="pkg-start-date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>${startDateLabel} <strong>${startDateStr || (item.status === 'Pending' ? 'Waiting' : '-')}</strong></span>
+          </div>
+        `;
+
         return `
-          <div class="plan-card">
-            <div class="plan-header">
-              <div>
-                <span class="package-label">${labelText}</span>
-                <span class="package-amount">₹${item.pkg}</span>
+          <div class="popular-plan-card">
+            <div class="popular-plan-top">
+              <div class="popular-pkg-block">
+                <span class="popular-pkg-label">${labelText}</span>
+                <span class="popular-pkg-amount">₹${item.pkg}</span>
+                ${startDateBadgeHtml}
               </div>
-              <span class="status-badge ${badgeClass}">${item.status}</span>
+              <div class="popular-badges-right">
+                <span class="status-badge ${badgeClass}">${item.status}</span>
+                <span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>
+              </div>
             </div>
-            <div class="plan-details">
-              <div class="metrics-group">
-                <div class="daily-info">
-                  <span>Daily Earning</span>
-                  <strong>${dailyText}</strong>
-                </div>
+            <div class="popular-bottom-row">
+              <div class="daily-inline-pill">
+                <span>Daily Earning</span>
+                <strong>${dailyText}</strong>
               </div>
-              <span class="tenure-badge">${rightBadge}</span>
+              <span class="${rightPillClass}">${rightBadge}</span>
+            </div>
+            <div class="pkg-progress-wrap">
+              <div class="pkg-progress-meta">
+                <span>Progress (${completedDays}/${totalTenure} Days)</span>
+                <strong>${progressPercent}%</strong>
+              </div>
+              <div class="pkg-progress-track">
+                <div class="pkg-progress-fill" style="width: ${progressPercent}%;"></div>
+              </div>
+            </div>
+            <div class="pkg-withdraw-row">
+              <button type="button" class="${withdrawBtnClass}" onclick="handlePackageWithdrawClick(${idx})">
+                ${withdrawBtnIcon}
+                <span>${withdrawBtnLabel}</span>
+              </button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    /* ================= BUY & UTR FUNCTIONS (DYNAMIC ADMIN UPI) ================= */
+    /* ================= BUY & UTR FUNCTIONS (DYNAMIC ADMIN UPI + QR LOADER) ================= */
     function activatePlan(pkg, total, tenure) {
       pendingActivationPlan = { pkg, total, tenure };
       const activeUpi = appSettings.adminUpiId;
@@ -4504,11 +5984,40 @@
       document.getElementById('payUpiIdText').textContent = activeUpi;
       document.getElementById('utrNumberInput').value = '';
 
+      const qrImg = document.getElementById('payQrImage');
+      const qrLoader = document.getElementById('payQrLoader');
+
+      qrImg.style.display = 'none';
+      qrLoader.innerHTML = `<div class="qr-spinner"></div><span>Generating QR...</span>`;
+      qrLoader.style.display = 'flex';
+      qrImg.removeAttribute('src');
+
       const upiUri = `upi://pay?pa=${activeUpi}&pn=${encodeURIComponent(PAYMENT_MERCHANT_NAME)}&am=${pkg}&cu=INR&tn=${encodeURIComponent('Package ' + pkg)}`;
       const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
-      document.getElementById('payQrImage').src = qrImageUrl;
+
+      qrImg.onload = function () {
+        qrLoader.style.display = 'none';
+        qrImg.style.display = 'block';
+      };
+
+      qrImg.onerror = function () {
+        qrImg.style.display = 'none';
+        qrLoader.innerHTML = `<span style="color:#dc2626;">QR unavailable. Copy the UPI ID below to pay.</span>`;
+        qrLoader.style.display = 'flex';
+      };
 
       openPage('paymentPage');
+
+      const paymentBody = document.querySelector('#paymentPage .sub-page-body');
+      if (paymentBody) paymentBody.scrollTop = 0;
+
+      requestAnimationFrame(() => {
+        qrImg.src = qrImageUrl;
+        if (qrImg.complete && qrImg.naturalWidth > 0) {
+          qrLoader.style.display = 'none';
+          qrImg.style.display = 'block';
+        }
+      });
     }
 
     async function submitPaymentUtr(event) {
@@ -4520,8 +6029,8 @@
 
       if (!/^\d{12}$/.test(utrValue)) {
         showPopup({
-          title: 'Invalid UTR Number',
-          message: 'Please enter a valid 12-digit numeric UTR / Reference number.',
+          title: 'Invalid UTR',
+          message: 'Enter a valid 12-digit numeric UTR number.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -4544,7 +6053,7 @@
       if (!res.success) {
         showPopup({
           title: 'Submission Failed',
-          message: res.message || 'Could not submit UTR. Please try again.',
+          message: res.message || 'Unable to submit UTR. Try again.',
           type: 'warning',
           primaryText: 'OK'
         });
@@ -4561,7 +6070,7 @@
 
       showPopup({
         title: 'Request Submitted',
-        message: `UTR ${utrValue} submitted successfully.\nStatus: Pending\nAdmin ke approve karne ke baad aapka ₹${pkg} plan active ho jayega.`,
+        message: `UTR: ${utrValue}\nStatus: Pending Approval\nYour ₹${pkg} package will activate once verified by admin.`,
         type: 'info',
         primaryText: 'OK'
       });
@@ -4584,7 +6093,6 @@
 
       const savedSession = loadSavedSession();
       if (savedSession && savedSession.user && savedSession.user.mobile) {
-        // User is already logged in -> open Dashboard directly
         applyUserDataFromServer({
           success: true,
           user: savedSession.user,
@@ -4594,10 +6102,8 @@
           settings: savedSession.settings
         });
         completeUserLogin();
-        // Refresh latest live data in background
         syncCurrentUserSilently();
       } else {
-        // Not logged in -> show Login Page
         window.history.replaceState({ view: 'auth' }, '', window.location.search + '#login');
         updateWalletDisplay();
         renderTransactionsList();
